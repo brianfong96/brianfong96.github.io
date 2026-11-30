@@ -264,13 +264,87 @@
         }
 
         function visibleNodes() {
-            return nodes.filter(function (n) { return !n.el.classList.contains('is-muted'); });
+            return nodes.filter(function (n) { return !n.el.classList.contains('is-muted') && !n.el.classList.contains('is-folded'); });
         }
+
+        // ── Progressive: branches stay folded into their hub until focused ──
+        // Each depth-1 node is a group. Only one group is open at a time; the
+        // rest fold back into their hub. Opening fans the branch out and
+        // frames it next to the root.
+        var expanded = null;
+        nodes.forEach(function (n) {
+            var d = 0, g = n;
+            for (var p = n.parent; p; p = p.parent) { d++; if (p.parent) g = p; }
+            n.depth = d;
+            n.group = d === 0 ? null : g;
+        });
+        var groups = nodes.filter(function (n) { return n.depth === 1 && n.children.length; });
+        function place(n, folded) {
+            var at = folded ? n.group : n;
+            n.el.style.transform = 'translate(' + (at.x - n.w / 2).toFixed(1) + 'px,' + (at.y - n.h / 2).toFixed(1) + 'px)' + (folded ? ' scale(0.4)' : '');
+        }
+        function groupNodes(g) { return nodes.filter(function (n) { return n === g || n.group === g; }); }
+        function expand(g, o) {
+            o = o || {};
+            if (!opts.progressive) return Promise.resolve();
+            if (g && g.depth !== 1) g = g.group;
+            if (g && !g.children.length) g = null;
+            var changed = g !== expanded;
+            expanded = g;
+            nodes.forEach(function (n) {
+                if (n.depth < 2) return;
+                var folded = n.group !== g;
+                n.el.classList.toggle('is-folded', folded);
+                n.el.inert = folded;
+                // Stagger the fan by depth so it unfolds outward.
+                n.el.style.transitionDelay = folded ? '0ms' : Math.min(240, (n.depth - 2) * 70) + 'ms';
+                place(n, folded);
+            });
+            // The stagger is for the fan only; hover feedback should stay instant.
+            clearTimeout(host._fanTimer);
+            host._fanTimer = setTimeout(function () { nodes.forEach(function (n) { n.el.style.transitionDelay = ''; }); }, 800);
+            edges.forEach(function (e) { e.el.classList.toggle('is-folded', e.b.depth >= 2 && e.b.group !== g); });
+            groups.forEach(function (h) {
+                h.el.classList.toggle('is-expanded', h === g);
+                h.el.setAttribute('aria-expanded', String(h === g));
+            });
+            host.classList.toggle('has-expanded', !!g);
+            host.querySelectorAll('[data-map-filter]').forEach(function (b) {
+                var match = g ? b.dataset.mapFilter === g.area : b.dataset.mapFilter === 'all';
+                b.setAttribute('aria-pressed', String(match));
+            });
+            if (o.fit === false || (!changed && !o.force)) return Promise.resolve();
+            return fitTo(g ? groupNodes(g).concat(nodes.filter(function (n) { return n.depth === 0; })) : visibleNodes(), o.animate !== false);
+        }
+        function isFoldedHub(n) { return opts.progressive && n && n.depth === 1 && n.children.length && expanded !== n; }
+
+        if (opts.progressive) {
+            groups.forEach(function (h) { h.el.setAttribute('aria-expanded', 'false'); });
+            expand(null, { fit: false });
+            // Let the fan be seen: positions animate only after first paint.
+            requestAnimationFrame(function () { host.classList.add('is-progressive'); });
+        }
+
+        // Pointer resting on a folded hub opens its branch.
+        var dwell = 0;
+        on(viewport, 'pointerover', function (e) {
+            if (!opts.progressive || !fine.matches || drag) return;
+            var a = e.target.closest('.map-node');
+            clearTimeout(dwell);
+            if (a && isFoldedHub(a._node)) dwell = setTimeout(function () { if (!drag) expand(a._node); }, 380);
+        });
+        on(viewport, 'pointerleave', function () { clearTimeout(dwell); });
 
         // ── Filters ──
         host.querySelectorAll('[data-map-filter]').forEach(function (btn) {
             on(btn, 'click', function () {
                 var filter = btn.dataset.mapFilter;
+                if (opts.progressive) {
+                    setActive(null);
+                    var target = groups.filter(function (h) { return h.area === filter; })[0] || null;
+                    expand(target, { force: true });
+                    return;
+                }
                 host.querySelectorAll('[data-map-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
                 var shown = nodes.filter(function (n) { return filter === 'all' || n.area === filter || n.kind === 'root'; });
                 nodes.forEach(function (n) { n.el.classList.toggle('is-muted', shown.indexOf(n) === -1); });
@@ -334,6 +408,8 @@
             e.preventDefault();
             if (moved) return;
             if (a._node.url && (e.metaKey || e.ctrlKey || e.shiftKey)) { window.open(a.href, '_blank'); return; }
+            // A folded hub opens its branch first; a second click opens the page.
+            if (isFoldedHub(a._node)) { clearTimeout(dwell); setActive(a._node); expand(a._node); return; }
             if (!fine.matches && active !== a._node) { setActive(a._node, { reveal: true }); return; }
             open(a._node);
         });
@@ -366,17 +442,28 @@
         var zin = host.querySelector('[data-map-zoom="in"]'), zout = host.querySelector('[data-map-zoom="out"]'), zfit = host.querySelector('[data-map-zoom="fit"]');
         if (zin) on(zin, 'click', function () { zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, 1.3); });
         if (zout) on(zout, 'click', function () { zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, 1 / 1.3); });
-        if (zfit) on(zfit, 'click', function () { if (opts.onInteract) opts.onInteract(); setActive(null); fitTo(visibleNodes(), true); });
+        function overview() {
+            if (opts.onInteract) opts.onInteract();
+            setActive(null);
+            if (opts.progressive) expand(null, { fit: false });
+            fitTo(visibleNodes(), true);
+        }
+        if (zfit) on(zfit, 'click', overview);
 
         // ── Keyboard: spatial navigation ──
         on(host, 'focusin', function (e) {
             var a = e.target.closest('.map-node');
-            if (a) setActive(a._node, { reveal: true });
+            if (!a) return;
+            // Moving onto a hub (keyboard) opens its branch.
+            // Mouse/touch focus is left to the click handler.
+            if (isFoldedHub(a._node) && a.matches(':focus-visible')) { setActive(a._node); expand(a._node); return; }
+            setActive(a._node, { reveal: true });
         });
         on(host, 'keydown', function (e) {
             var a = e.target.closest('.map-node');
-            if (e.key === 'Escape') { if (opts.onInteract) opts.onInteract(); setActive(null); fitTo(visibleNodes(), true); return; }
+            if (e.key === 'Escape') { overview(); return; }
             if (!a) return;
+            if (isFoldedHub(a._node) && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); expand(a._node); return; }
             if (e.key === 'Enter' || (e.key === ' ' && !a._node.url)) { e.preventDefault(); open(a._node); return; }
             var dir = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
             if (!dir) return;
@@ -430,6 +517,8 @@
             select: setActive,
             centerOn: centerOn,
             fitAll: function (animate) { return fitTo(visibleNodes(), animate); },
+            expand: expand,
+            get expanded() { return expanded; },
             get active() { return active; },
             get camera() { return cam; }
         };

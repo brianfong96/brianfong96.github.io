@@ -147,6 +147,7 @@
         function charAt(c, r) { return grid[r * cols + c] || ' '; }
 
         function draw(dt) {
+            if (!base.width || !base.height) return;   // not laid out yet (e.g. a hidden pane)
             ctx.clearRect(0, 0, width, height);
             ctx.drawImage(base, 0, 0, width, height);
 
@@ -196,6 +197,7 @@
         }
 
         function still() {
+            if (!base.width || !base.height) return;
             ctx.clearRect(0, 0, width, height);
             ctx.drawImage(base, 0, 0, width, height);
         }

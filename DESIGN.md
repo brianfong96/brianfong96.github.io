@@ -228,11 +228,12 @@ A fixed 60px bar holds the home icon, an "All blogs" / "More recipes" link on ar
 A modal dialog with a combobox input and a listbox. It searches pages, posts, topics, tutorials, and projects using subsequence matching, with matched letters highlighted in signal. ↑/↓ move, Enter opens through the page transition, Esc closes and returns focus. The empty state suggests what to type.
 
 ### Site map
-- Nodes are real links. You are the root; `~/posts` and `~/projects` are hubs; post folders and individual pages hang beneath them.
+- Nodes are real links. You are the root; `~/about`, `~/posts` and `~/projects` are hubs. `~/about` carries the same career tree as the About page (`siteData.about`); post folders, posts and projects hang beneath the others.
+- The map opens folded: only you and the three hubs. Resting on a hub (fine pointer), selecting it, or moving to it by keyboard fans its branch out and frames it beside you; the other branches fold back. Selecting an open hub opens its page. Esc or fit returns to the folded overview. Each branch owns a side (posts right, about left along the long axis, projects below) so an open branch never crowds another.
 - Layout: seeded radial fans, then a rectangle-overlap relaxation pass (no label collisions). In portrait the tree is rotated 90° so it grows downward.
 - Input: drag to pan (vertical swipes still scroll the page on touch); Ctrl/⌘ + wheel or pinch to zoom (a plain wheel scrolls the page and shows a hint); +/−/fit buttons.
 - Keyboard: arrow keys move spatially between nodes, Enter opens, Esc fits.
-- Filters: All / Posts / Projects mute the rest and fit the camera.
+- Filters: Overview / About / Posts / Projects open that branch (or fold everything) and fit the camera.
 - Preview: a card top-right (a bottom sheet on phones) with kind, title, description, and Open. On touch, the first tap selects and Open navigates.
 - The Index section below repeats the same destinations as plain links and a filterable list.
 

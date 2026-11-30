@@ -1278,6 +1278,45 @@ kbd {
 
 .map-node.is-muted { opacity: 0.18; pointer-events: none; }
 
+/* Progressive map: branches fold into their hub until it's focused */
+.site-map.is-progressive .map-node {
+    transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease,
+        opacity 260ms ease, transform 520ms var(--ease-out), visibility 0s linear 0s;
+}
+.site-map.is-progressive .map-edge {
+    transition: stroke 200ms ease, opacity 260ms ease, stroke-dashoffset 640ms var(--ease-out);
+}
+.site-map .map-node.is-folded {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 320ms var(--ease-out), visibility 0s linear 320ms;
+}
+.site-map .map-edge.is-folded {
+    opacity: 0;
+    stroke-dashoffset: 1;
+}
+.map-node.is-hub[aria-expanded="false"]::after {
+    content: "+";
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--signal-line);
+    border-radius: 50%;
+    background: var(--ink-1);
+    color: var(--signal);
+    font: 600 11px/1 var(--font-mono);
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-map.is-progressive .map-node,
+    .site-map.is-progressive .map-edge,
+    .site-map .map-node.is-folded { transition: none; }
+}
+
 /* Entrance: the tree draws out from the center once, when first seen. */
 .site-map.is-pending .map-edge { stroke-dashoffset: 1; }
 .site-map.is-pending .map-node { opacity: 0; }

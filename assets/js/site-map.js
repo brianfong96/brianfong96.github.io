@@ -66,8 +66,11 @@
 
     function seed(root) {
         root.x = 0; root.y = 0; root.angle = 0;
-        var hubAngles = { writing: -0.15, about: Math.PI * 0.66, work: Math.PI * 1.28 };
-        var hubDist = { writing: 300, about: 290, work: 260 };
+        // Only one branch is open at a time, so each gets its own side:
+        // posts right, about (deep career chains) left along the long axis,
+        // projects below.
+        var hubAngles = { writing: -0.1, about: Math.PI, work: Math.PI * 0.5 };
+        var hubDist = { writing: 300, about: 280, work: 230 };
         root.children.forEach(function (h) {
             h.angle = hubAngles[h.area];
             h.x = Math.cos(h.angle) * hubDist[h.area];
@@ -117,6 +120,8 @@
                 window.GraphView.relax(nodes, graph.root);
             },
             previewSide: true,
+            progressive: true,
+            fitPadY: 84,   // clear the toolbar above and the hint line below
             legibleK: 0.56,
             legibleFocus: graph.root
         });
