@@ -153,7 +153,7 @@ async function run() {
             return [style.fontSize, style.letterSpacing, style.paddingTop, style.paddingBottom];
         });
         assert.deepEqual(returnedHomeHeading, baselineHomeHeading);
-        await directPage.click('a[href="posts/personal-systems/"]');
+        await directPage.click('.explore-topics a[href="posts/personal-systems/"]');
         await directPage.waitForFunction(() => window.location.pathname.startsWith('/posts/'));
         await directPage.waitForSelector('#folder-posts a[href*="linda-problem"]');
         await directPage.$eval('#folder-posts a[href*="linda-problem"]', (link) => link.click());

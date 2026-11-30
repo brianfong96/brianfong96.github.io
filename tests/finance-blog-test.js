@@ -80,10 +80,10 @@ async function run() {
         for (const slug of ['linda-problem', 'tech-layoffs', 'expertise-is-a-system', 'fiber-to-the-home', 'ai-capex-reckoning', 'trump-portfolio-disclosure', 'pricing-the-move', 'passkeys', 'hyperloglog', 'tdigest']) {
             await page.waitForSelector(`#post-tree a.dir-file[href*="${slug}"]`);
         }
-        assert.equal(await page.$$eval('#post-tree a.dir-file[href^="blog/"]', (nodes) => nodes.length), 11);
+        assert.equal(await page.$$eval('#post-tree a.dir-file[href^="blog/"]', (nodes) => nodes.length), 12);
         assert.equal(await page.$$eval('#post-tree a[href*="will-ai-take-over"]', (nodes) => nodes.length), 0);
         assert.deepEqual(await page.$$eval('#post-tree a.dir-folder-header[href^="posts/"] .dir-folder-name', (nodes) => nodes.map((n) => n.textContent)),
-            ['computer-science/', 'technology/', 'finance/', 'personal-systems/', 'recipes/']);
+            ['computer-science/', 'technology/', 'finance/', 'personal-systems/', 'civic-infrastructure/', 'recipes/']);
         assert.equal(await page.$$eval('#post-tree a.dir-folder-header[href="projects.html"]', (nodes) => nodes.length), 1);
         assert.equal(await page.$eval('#post-tree a.dir-file[href*="hyperloglog"] time', (node) => node.dateTime), '2026-05-27');
         assert.equal(await page.$eval('#post-tree a.dir-file[href*="ai-capex-reckoning"] time', (node) => node.dateTime), '2026-07-30');

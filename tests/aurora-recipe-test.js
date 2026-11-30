@@ -28,6 +28,14 @@ const server = http.createServer((req, res) => {
         const origin = `http://127.0.0.1:${server.address().port}`;
         await page.goto(origin + '/index.html', { waitUntil: 'networkidle0' });
         assert.equal(await page.$('a[href="recipes.html"]'), null);
+        // Home map opens folded: you plus ~/about, ~/posts, ~/projects.
+        assert.deepEqual(await page.$$eval('#site-map .map-node:not(.is-folded) .map-label', els => els.map(el => el.textContent)), ['Brian Fong', '~/about', '~/posts', '~/projects']);
+        await page.click('#site-map [data-map-filter="about"]');
+        await page.waitForSelector('#site-map .map-node:not(.is-folded)[aria-label^="CyberShield"]');
+        assert.equal(await page.$eval('#site-map .map-node.is-hub[data-area="about"]', el => el.getAttribute('aria-expanded')), 'true');
+        assert.equal(await page.$$eval('#site-map .map-node.is-hub[data-area="writing"].is-folded, #site-map .map-node:not(.is-folded)[href*="/blog/"]', els => els.length), 0);
+        await page.click('#site-map [data-map-filter="all"]');
+        await page.waitForFunction(() => document.querySelectorAll('#site-map .map-node:not(.is-folded)').length === 4);
         await page.click('.explore-topics a[href="posts/recipes/"]');
         await page.waitForSelector('#folder-posts a');
         await page.waitForFunction(() => window.__spaTransition === false);
