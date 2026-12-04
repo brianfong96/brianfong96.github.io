@@ -93,9 +93,18 @@ const siteData = {
         { slug: 'finance', name: 'Finance', description: 'Companies, capital, market expectations, and the quality of reported earnings.' },
         { slug: 'personal-systems', name: 'Personal Systems', description: 'Practice, judgment, learning, and sustainable growth.' },
         { slug: 'civic-infrastructure', name: 'Civic & Infrastructure', description: 'Source-backed investigations of public infrastructure, local government, engineering decisions, and the economics of everyday systems.' },
+        { slug: 'current-news', name: 'Current News', description: 'Living, source-backed timelines of ongoing events, public records, testimony, and unresolved claims.' },
         { slug: 'recipes', name: 'Recipes', description: 'Drinks, flavors, and practical guides to making them.' }
     ],
     posts: [
+        {
+            title: 'NVIDIA and Jensen Huang: Congressional Investigation Tracker',
+            url: 'blog/nvidia-jensen-huang-hearing/index.html',
+            description: 'Living timeline of the export-control hearings, documented admissions and denials, named companies, official records, and upcoming dates, with original sources.',
+            category: 'Current News',
+            folder: 'current-news',
+            date: '2026-12-03'
+        },
         {
             title: 'Why Do Coquitlam’s Streetlights Feel So Dim?',
             url: 'blog/coquitlam-street-lighting/index.html',
@@ -252,7 +261,7 @@ const siteData = {
         {
             title: 'Posts',
             url: 'posts.html',
-            description: 'Tutorials, research, and guides across computer science, technology, finance, personal systems, civic infrastructure, and recipes.',
+            description: 'Tutorials, research, and guides across computer science, technology, finance, personal systems, civic infrastructure, current news, and recipes.',
             section: 'Pages'
         },
         {
