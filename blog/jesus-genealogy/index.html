@@ -31,20 +31,56 @@
 .gene-page dialog{width:min(560px,calc(100% - 24px));max-height:85vh;overflow:auto;background:#111714;color:#e3eae5;border:1px solid #31443a;border-radius:12px;padding:24px;box-shadow:0 18px 40px #0009;position:fixed;inset:0;margin:auto}.gene-page dialog::backdrop{background:#000b}.gene-page .gene-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.gene-page .gene-dialog-head h2{overflow-wrap:anywhere}.gene-page .gene-refs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}.gene-page .gene-refs a{display:inline-block;border:1px solid #31443a;border-radius:8px;padding:7px 10px;font-size:.88rem}.gene-page .gene-ref-empty{color:#a7b6ac;font-size:.9rem}.gene-page .gene-dialog-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.gene-page .gene-dialog-nav button{flex:1}.gene-page details{margin:12px 0;border-bottom:1px solid var(--line,#223029);padding-bottom:12px}.gene-page summary{cursor:pointer;font-weight:650}.gene-page details p{margin:10px 0 0}
 .gene-page .gene-print{display:none}@media(max-width:480px){.gene-page{width:calc(100% - 24px)}.gene-page .gene-branches .gene-node{padding:8px 6px}.gene-page .gene-branches .gene-node strong{font-size:.87rem}.gene-page .gene-branches .gene-node small{font-size:.64rem}.gene-page .gene-branches .gene-status{font-size:.64rem}}@media print{.gene-page{color:#111!important;background:white;width:100%;padding:0}.gene-page button{color:#111!important;background:white!important;border-color:#888!important}.gene-page .gene-toolbar,.gene-page .gene-jump,.gene-page dialog,.gene-page .gene-search,.topbar,.sidebar,.footer{display:none!important}.gene-page .gene-panel,.gene-page .gene-era{background:white!important;border-color:#aaa!important}.gene-page .gene-node small,.gene-page .gene-meta,.gene-page .gene-status,.gene-page p{color:#333!important}.gene-page .gene-chain>li{break-inside:avoid}.gene-page .gene-print{display:block}}
 .gene-page .gene-chain{max-width:530px}.gene-page .gene-chain>li{padding:0}.gene-page .gene-chain>li:not(:last-child):after{display:none}.gene-page .gene-edge{display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;padding:3px 2px;color:var(--text-2,#a7b6ac);font:500 .72rem/1.35 var(--font-mono,monospace)}.gene-page .gene-edge:before,.gene-page .gene-edge:after{content:"";display:block;width:1px;height:8px;background:#53675a}.gene-page .gene-edge small{font:400 .67rem/1.2 var(--font-mono,monospace);color:var(--text-2,#a7b6ac)}.gene-page .gene-family-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}.gene-page .gene-family-row>.gene-node{min-width:0}.gene-page .gene-family-row .gene-maternal{border-left-color:#c5a5e8}.gene-page .gene-child-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gene-page .gene-branch-join{height:14px;width:50%;margin:auto;border-bottom:1px solid #53675a;border-left:1px solid #53675a;border-right:1px solid #53675a}.gene-page .gene-family-note{font-size:.76rem;color:var(--text-2,#a7b6ac);margin:6px 0 0;text-align:center}.gene-page .gene-family{display:grid;gap:7px;margin:8px 0 20px}.gene-page .gene-family button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:44px;padding:8px 10px}.gene-page .gene-family button small{font-size:.74rem;color:#a7b6ac}.gene-page .gene-family .gene-family-note{text-align:left}.gene-page .gene-fork{display:none}.gene-page .gene-marriage{font:500 .75rem/1.5 var(--font-mono,monospace);color:var(--text-2,#a7b6ac);text-align:center;margin:6px 0}.gene-page .gene-branch-parent{border-top:1px solid var(--line-strong,#31443a);margin-top:12px;padding-top:8px}.gene-page .gene-branch-parent .gene-node{margin:auto}.gene-page .gene-branches .gene-family-row{gap:4px}.gene-page .gene-branches .gene-family-row .gene-node{padding:7px 5px}.gene-page .gene-branches .gene-family-row .gene-node strong{font-size:clamp(.72rem,1.7vw,1rem)}@media(max-width:580px){.gene-page .gene-branches{grid-template-columns:1fr}.gene-page .gene-branches .gene-era{padding:14px}.gene-page .gene-branches .gene-family-row .gene-node strong{font-size:1rem}.gene-page .gene-branches .gene-node strong{font-size:1rem}.gene-page .gene-branches .gene-node small{font-size:.71rem}}@media print{.gene-page .gene-edge,.gene-page .gene-edge small,.gene-page .gene-family-note,.gene-page .gene-marriage{color:#333!important}}
+
+/* Continuous graph: DOM cards with measured SVG connectors, not a family-tree reconstruction. */
+.gene-page .gene-tree-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}
+.gene-page .gene-tree-tools p{margin:0}
+.gene-page .gene-graph-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line-strong,#31443a);border-radius:12px;background:var(--ink-0,#0b0f0d);overscroll-behavior-x:contain}
+.gene-page .gene-graph-scroll:focus-visible{outline:2px solid #5cf08f;outline-offset:3px}
+.gene-page .gene-graph{position:relative;min-width:780px;padding:28px 16px 36px;isolation:isolate}
+.gene-page .gene-graph-rows{display:grid;row-gap:46px;position:relative;z-index:1}
+.gene-page .gene-graph-row{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,1.1fr) minmax(0,.91fr);gap:12px;align-items:center;min-height:70px;scroll-margin-top:85px}
+.gene-page .gene-graph-wires{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:visible}
+.gene-page .gene-graph-card{min-width:0;position:relative;align-self:center}
+.gene-page .gene-graph-card .gene-node{min-height:78px;border:1px solid var(--mark,#5cf08f);border-left-width:4px;background:var(--ink-1,#111714);padding:10px 9px;gap:4px}
+.gene-page .gene-graph-card .gene-node[data-key=true]{background:#14261b}
+.gene-page .gene-graph-card .gene-node[data-status=unknown]{border-left-style:dashed}
+.gene-page .gene-graph-card .gene-node[data-status=variant]{border-left-color:#d2f27a}
+.gene-page .gene-graph-card .gene-node.gene-maternal{--mark:#c5a5e8!important;border-color:#c5a5e8;background:#211c2a}
+.gene-page .gene-graph-card .gene-node strong{font-size:1rem;line-height:1.2}
+.gene-page .gene-graph-card .gene-node small{font-size:.68rem;line-height:1.35}
+.gene-page .gene-graph-card .gene-node .gene-status{font-size:.72rem;line-height:1.35}
+.gene-page .gene-graph-card .gene-node .gene-linktext{font-size:.7rem;line-height:1.35;color:#d3ddd6}
+.gene-page .gene-graph-card .gene-node.gene-pair{border:2px dashed #d2f27a;border-left:4px solid #5cf08f;background:#17291d}
+.gene-page .gene-pair .gene-status{color:#d2f27a!important}
+.gene-page .gene-graph-card .gene-gap{background:#111714;border-color:var(--mark,#31443a);font:500 .73rem/1.4 var(--font-mono,monospace);padding:12px 8px}
+.gene-page .gene-graph-row .gene-chapter{grid-column:1/-1;text-align:center;color:#a7b6ac;font:500 .78rem/1.55 var(--font-mono,monospace);margin:-10px 0 0}
+.gene-page .gene-graph-row .gene-lane-title{font:600 .8rem/1.3 var(--font-mono,monospace);text-align:center;position:absolute;bottom:calc(100% + 7px);width:100%;color:var(--mark)}
+.gene-page .gene-graph-row .gene-lane-title span{display:block;font-weight:400;font-size:.66rem;color:#a7b6ac}
+.gene-page .gene-dashed-legend:before{background:transparent!important;border:1px dashed #d2f27a}
+.gene-page .gene-graph-card .gene-node:hover{background:#1c3023}
+.gene-page .gene-graph-card .gene-unnamed{font-size:.68rem;line-height:1.35;color:#a7b6ac;margin:4px 0 0}
+.gene-page .gene-graph-card .gene-node:focus-visible{position:relative;z-index:2}
+.gene-page .gene-pair-note{border-left:3px solid #d2f27a;padding-left:10px;color:#a7b6ac;font-size:.9rem}
+@media(max-width:600px){.gene-page .gene-graph{min-width:780px;padding-inline:12px}.gene-page .gene-graph-row{gap:8px}.gene-page .gene-tree-tools{align-items:flex-start}.gene-page .gene-tree-tools button{flex-shrink:0;font-size:.78rem}}
+@media print{.gene-page .gene-graph-scroll{overflow:visible;border:0}.gene-page .gene-graph{min-width:0;padding:0}.gene-page .gene-graph-rows{row-gap:25px}.gene-page .gene-graph-row{gap:4px;break-inside:avoid}.gene-page .gene-graph-card .gene-node{min-height:55px;padding:5px;color:#111!important;background:white!important}.gene-page .gene-graph-card .gene-node strong{font-size:9pt}.gene-page .gene-graph-card .gene-node small,.gene-page .gene-graph-card .gene-node .gene-status,.gene-page .gene-linktext{font-size:7pt;color:#333!important}.gene-page .gene-tree-tools{display:none}}
 </style></head><body>
 <header class="topbar"><a class="home-link" href="../../index.html" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></a><a href="../../posts/faith/" class="back-link">~/posts/faith</a><button id="sidebar-toggle" aria-label="Toggle navigation"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg></button></header>
 <nav class="sidebar" id="sidebar"><ul class="nav-links"><li><a href="../../index.html">Home</a></li><li><a href="../../about.html">About</a></li><li><a href="../../projects.html">Projects</a></li><li><a href="../../posts.html">Posts</a></li></ul></nav>
 <div class="content"><main class="gene-page" id="gene-page">
 <header><p class="gene-meta">FAITH / BIBLE STUDY / DEC 10, 2026</p><h1>The story before Christmas</h1><p class="gene-lead">Explore the genealogy of Jesus in Matthew and Luke, one person at a time. Christmas is the arrival of the promised Messiah in a story stretching from creation through Abraham, David and exile.</p><p class="gene-meta"><a href="https://www.biblegateway.com/passage/?search=Matthew%201%3A1-17&amp;version=NIV" target="_blank" rel="noopener">Matthew 1:1–17</a> · <a href="https://www.biblegateway.com/passage/?search=Luke%203%3A23-38&amp;version=NIV" target="_blank" rel="noopener">Luke 3:23–38</a> · NIV name spellings</p></header>
-<section class="gene-panel" aria-label="Genealogy controls"><h2>Explore the family tree</h2><p>Every named person or explicitly identified family member in Matthew 1:1–17 and Luke 3:23–38 (NIV main text) is clickable. Lines show the relationships recorded in those passages, from oldest to youngest. A father/son label preserves the genealogical wording; it does not imply every generation is included. Mothers are displayed alongside the relevant children only when the genealogy identifies them. Old Testament names and stories are supporting references, not extra nodes.</p>
+<section class="gene-panel" aria-label="Genealogy controls"><h2>Explore the family tree</h2><p>Every named person or explicitly identified family member in Matthew 1:1–17 and Luke 3:23–38 (NIV main text) is clickable. Lines show the relationships recorded in those passages, from oldest to youngest. A father/son label preserves the genealogical wording; it does not imply every generation is included. Mothers and other explicitly identified family members are attached directly to the relevant branch. Shared nodes are green; distinct Gospel lines retain their original colors. Dashed convergence at Shealtiel and Zerubbabel marks likely shared identities, not proven biological relationships. Old Testament names and stories are supporting references, not extra nodes.</p>
 <div class="gene-toolbar" role="group" aria-label="Tree detail"><button type="button" data-mode="all" aria-pressed="true">All names</button><button type="button" data-mode="key" aria-pressed="false">Key stories only</button><input type="search" id="gene-query" aria-label="Find a person" placeholder="Find a person (e.g. David, Ruth)"></div><div id="gene-search" class="gene-search" aria-live="polite"></div><p id="gene-count" class="gene-meta"></p>
-<div class="gene-legend"><span style="--mark:#7fb2e8">Luke only</span><span style="--mark:#5cf08f">Both Gospels</span><span style="--mark:#d2b881">Matthew only</span><span style="--mark:#d2f27a">Textual uncertainty</span><span style="--mark:#c5a5e8">Explicitly identified mother</span></div>
-<nav class="gene-jump" aria-label="Jump to part of the genealogy"><a href="#gene-creation">Creation</a><a href="#gene-promise">Abraham to David</a><a href="#gene-split">David's descendants</a><a href="#gene-arrival">Jesus</a><a href="#gene-women">Related people</a><a href="#gene-notes">Study notes</a></nav></section>
-<section id="gene-creation"><h2>01 / Creation to Abraham</h2><p>Luke traces Jesus' line back to Adam and God. Matthew begins with Abraham. Follow the generations through the flood and the family of Terah.</p><div class="gene-era"><h3>Creation, flood and nations</h3><p class="gene-meta">Luke 3:34–38 · read downward in reverse of Luke's order</p><ol class="gene-chain" id="gene-early"></ol></div></section>
-<section id="gene-promise"><h2>02 / Promise to kingdom</h2><p>Both Gospel writers trace Jesus through Abraham, Isaac, Jacob, Judah and David. The line of Judah connects the covenant with Abraham to the royal promise to David.</p><div class="gene-era"><h3>The shared ancestral trunk</h3><p class="gene-meta">Matthew 1:2–6 · Luke 3:31–34</p><ol class="gene-chain" id="gene-shared"></ol></div></section>
-<section id="gene-split"><h2>03 / One king, two recorded lines</h2><p>After David, Matthew follows Solomon and the kings of Judah; Luke follows Nathan. David is repeated at the head of each branch for clarity. The two columns are independent sequences, not matching rows or synchronized dates. Both include Shealtiel and Zerubbabel, but their surrounding relationships differ.</p><div class="gene-fork" aria-hidden="true"></div><div class="gene-branches"><div class="gene-era"><h3>Matthew · Solomon</h3><p class="gene-meta">Kingdom → exile → Joseph</p><ol class="gene-chain" id="gene-matthew"></ol></div><div class="gene-era"><h3>Luke · Nathan</h3><p class="gene-meta">Nathan's line → Joseph</p><ol class="gene-chain" id="gene-luke"></ol></div></div><p class="gene-caveat" style="margin-top:16px">Matthew's list omits some generations and both lists name different predecessors for Joseph. Scripture does not explicitly resolve these differences. We preserve both records rather than invent a merged family tree.</p></section>
-<section id="gene-arrival"><h2>04 / The arrival of Jesus</h2><p>Matthew identifies Joseph as Mary's husband and Jesus as born of Mary. Luke qualifies Jesus' relationship to Joseph. The genealogy establishes a recognized family connection, not biological fatherhood through Joseph.</p><div class="gene-era"><h3>Joseph and Mary</h3><div class="gene-related" id="gene-parents"></div><p class="gene-meta" style="text-align:center;margin:12px 0">Matthew 1:16 identifies Joseph as Mary's husband. Mary is Jesus' mother; Luke 3:23 describes Jesus as Joseph's supposed son.</p><ol class="gene-chain" id="gene-jesus"></ol></div></section>
-<section id="gene-women"><h2>05 / The other named people</h2><p>These same people also appear at the relevant family relationships in the tree. Matthew 1:6 calls Solomon's mother Uriah's wife; the name Bathsheba is supplied only in her Old Testament notes. Matthew also mentions the unnamed brothers of Judah and Jeconiah (1:2,11); we do not add names from other passages.</p><div class="gene-related" id="gene-others"></div></section>
+<div class="gene-legend"><span style="--mark:#7fb2e8">Luke only</span><span style="--mark:#5cf08f">Both Gospels</span><span style="--mark:#d2b881">Matthew only</span><span style="--mark:#d2f27a">Uncertain identification / textual variant</span><span style="--mark:#c5a5e8">Explicitly identified mother</span><span class="gene-dashed-legend">Dashed link = uncertain, qualified, or omitted names</span></div>
+<nav class="gene-jump" aria-label="Jump to part of the genealogy"><a href="#gene-creation">Creation</a><a href="#gene-promise">Abraham</a><a href="#gene-split">David / split</a><a href="#gene-reconnect">Exile / reconnection</a><a href="#gene-arrival">Jesus</a><a href="#gene-notes">Study notes</a></nav></section>
+<section id="gene-tree-section" aria-labelledby="gene-tree-title">
+<h2 id="gene-tree-title">One continuous family tree</h2>
+<p>Read from top to bottom. Green is shared by both Gospels, gold follows Matthew's royal line, and blue follows Luke. The two branches align at shared anchor points, not at equal dates or generations. A purple branch identifies a mother; a gray marriage connector does not imply parenthood.</p>
+<div class="gene-tree-tools"><p class="gene-meta">On narrow screens, scroll sideways to explore the parallel lines.</p><button type="button" id="gene-center">Center tree</button></div>
+<div class="gene-graph-scroll" id="gene-graph-scroll" tabindex="0" aria-label="Scrollable continuous genealogy">
+<div class="gene-graph" id="gene-graph"><svg class="gene-graph-wires" id="gene-graph-wires" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg><div id="gene-graph-rows" class="gene-graph-rows"></div></div></div>
+<p class="gene-caveat" style="margin-top:16px">The two Gospel lists explicitly name Joseph, Shealtiel and Zerubbabel. We align the latter two as likely shared individuals while keeping both recorded parentages available. Neither genealogy identifies Heli as Mary's father. No names from outside Matthew 1:1–17 and Luke 3:23–38 have been inserted into the tree.</p>
+</section>
 <section id="gene-notes"><h2>Why these genealogies matter</h2><div class="gene-notes">
 <article class="gene-panel"><h3>All nations</h3><p>God promises blessing to all peoples through Abraham (Genesis 12:1–3). Paul connects the promise with Christ (Galatians 3:8,16).</p></article>
 <article class="gene-panel"><h3>The promised King</h3><p>God promises David an enduring throne (2 Samuel 7:12–16). Gabriel announces Jesus will reign forever (Luke 1:32–33).</p></article>
@@ -70,32 +106,135 @@ const groups={early:'Luke · creation and nations',shared:'Matthew and Luke · s
 function make(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n;}
 function status(r){return r.tag==='variant'?'Textual variant':r.ot.length?'OT references':r.group==='end'||r.name==='Mary'?'New Testament': 'No secure OT match';}
 function button(r,role){const b=make('button','gene-node');b.type='button';b.style.setProperty('--mark',colors[r.group]);b.dataset.key=String(r.tag==='key');b.dataset.status=r.tag==='variant'?'variant':r.ot.length?'known':'unknown';b.dataset.person=r.id;if(role&&role.startsWith('Mother'))b.classList.add('gene-maternal');b.append(make('strong','',r.name),make('small','',r.gospel.slice(0,2).join(' · ')));if(role)b.append(make('span','gene-status',role));b.append(make('span','gene-status',status(r)));b.addEventListener('click',()=>show(r.id,b));return b;}
-function edgeText(e){return {father:'Father of / ancestor of',son:'Son of (genealogical link)',creator:'Adam: son of God (Creator)',supposed:'Supposed father of',mother:'Mother of'}[e.type];}
-function edgeLabel(edges){const div=make('div','gene-edge');if(!edges.length)return div;for(const e of edges){const p=byId.get(e.parent).name,c=byId.get(e.child).name;const label=e.type==='son'?c+' — son of '+p:e.type==='creator'?c+' — son of God (Creator)':e.type==='mother'?p+' — mother of '+c:e.type==='supposed'?c+' — supposed son of '+p:p+' — father / ancestor of '+c;div.append(make('span','',label),make('small','',e.ref));}return div;}
-function between(a,b,branch){return data.edges.filter(e=>e.parent===a&&e.child===b&&(!branch||e.tradition===branch));}
-function mothersOf(id){return data.edges.filter(e=>e.child===id&&e.type==='mother');}
-function relationNote(li,id){const note=data.unnamed.find(n=>n.id===id);if(note)li.append(make('p','gene-family-note',note.text));}
-function renderChain(id,ids,branch){const list=el(id);list.replaceChildren();let skipped=0;let prev=null;function flush(){if(!skipped)return;const li=make('li');li.append(make('div','gene-gap',skipped+' intermediate '+(skipped===1?'name':'names')+' (not adjacent generations)'));list.append(li);skipped=0;prev=null;}
-ids.forEach((key,i)=>{const r=byId.get(key),next=ids[i+1],mothers=next?mothersOf(next).filter(e=>branch!=='Luke'):[];const important=key==='shared-3'||key==='shared-4'||key==='shared-9'||key==='shared-10'||key==='shared-11'||key==='shared-13'||key==='matthew-0'||key==='matthew-13';
-if(mode==='key'&&r.tag!=='key'&&r.tag!=='variant'&&!important&&!mothers.length&&i!==0&&i!==ids.length-1){skipped++;return;}flush();const li=make('li');
-if(prev){const incoming=between(prev,key,branch);if(incoming.length){const ms=mothersOf(key).filter(e=>branch!=='Luke');if(ms.length)li.append(make('div','gene-branch-join'));li.append(edgeLabel([...incoming,...ms]));}}
-else if(i===0&&id==='gene-shared'){li.append(edgeLabel(between(data.chains.early.at(-1),key,'Luke')));}
-if(key==='shared-4'){const row=make('div','gene-child-row');row.append(button(r,'Son of Judah and Tamar'),button(byId.get('others-1'),'Son of Judah and Tamar; twin of Perez'));li.append(row);li.append(make('p','gene-family-note','The genealogy continues through Perez, not Zerah.'));}
-else if(mothers.length){const row=make('div','gene-family-row');const fatherLabel='Father / ancestor of '+byId.get(next).name+(next==='shared-4'?' and Zerah':'');row.append(button(r,fatherLabel),...mothers.map(e=>button(byId.get(e.parent),'Mother of '+byId.get(next).name+(next==='shared-4'?' and Zerah':''))));li.append(row);if(next==='matthew-0'){li.append(make('p','gene-family-note',"Uriah is named as her former husband, not Solomon's father. See the related-people section."));}}
-else li.append(button(r));relationNote(li,key);list.append(li);prev=key;
-});flush();}
-function render(){renderChain('gene-early',data.chains.early,'Luke');renderChain('gene-shared',data.chains.shared);renderChain('gene-matthew',[data.chains.shared.at(-1),...data.chains.matthew,'joseph'],'Matthew');renderChain('gene-luke',[data.chains.shared.at(-1),...data.chains.luke,'joseph'],'Luke');renderChain('gene-jesus',['jesus']);const parents=el('gene-parents');parents.replaceChildren(button(byId.get('joseph'),'Husband of Mary; supposed father of Jesus (Luke)'),button(byId.get('others-6'),'Mother of Jesus (Matthew)'));const jesusList=el('gene-jesus');const rel=make('li');rel.append(edgeLabel(data.edges.filter(e=>e.child==='jesus')));jesusList.prepend(rel);el('gene-others').replaceChildren(...data.chains.others.map(id=>button(byId.get(id))));el('gene-count').textContent=data.records.length+' Scripture-grounded entries, including God, explicitly identified family members and separate occurrences of repeated names. '+(mode==='key'?'Key-story view: intermediate names collapsed.':'Full genealogies shown.');}
-function showFamily(r){const panel=el('gene-family');panel.replaceChildren();const found=data.edges.filter(e=>e.parent===r.id||e.child===r.id);for(const e of found){const outgoing=e.parent===r.id,other=byId.get(outgoing?e.child:e.parent);let label;if(e.type==='creator')label=outgoing?'Creator of':'Created by; son of';else if(e.type==='supposed')label=outgoing?'Supposed father of':'Supposed son of';else if(e.type==='mother')label=outgoing?'Mother of':'Mother';else if(e.type==='father')label=outgoing?'Father / ancestor of':'Father / ancestor';else label=outgoing?'Listed father / ancestor of':'Son of';const b=make('button','');b.type='button';b.append(make('strong','',label+': '+other.name),make('small','',e.ref+' · '+e.tradition));b.addEventListener('click',()=>show(other.id));panel.append(b);}
+const palette={matthew:'#d2b881',luke:'#7fb2e8',shared:'#5cf08f',mother:'#c5a5e8',marriage:'#91a59a',uncertain:'#d2f27a'};
+const pairMap=new Map([['matthew-14','pair-shealtiel'],['luke-20','pair-shealtiel'],['matthew-15','pair-zerubbabel'],['luke-21','pair-zerubbabel']]);
+const pairRecords={'pair-shealtiel':['matthew-14','luke-20'],'pair-zerubbabel':['matthew-15','luke-21']};
+const mandatory=new Set(['shared-3','shared-4','shared-9','shared-10','shared-11','shared-13','matthew-0','matthew-13','luke-19','matthew-16','luke-22','matthew-24','luke-39','early-0','early-1','early-20','shared-0']);
+let graphNodes=new Map(),visualEdges=[],graphRows=[],resizeObserver=null,drawFrame=0;
+function viewId(id){return pairMap.get(id)||id;}
+function recordIds(id){return pairRecords[id]||[id];}
+function nodeFor(id){if(!graphNodes.has(id))graphNodes.set(id,{id,ids:recordIds(id)});return graphNodes.get(id);}
+function collapse(ids,lane,segment){
+ const out=[];let omitted=[];let i=0;
+ function flush(){if(!omitted.length)return;const id='gap-'+segment+'-'+lane+'-'+i++;graphNodes.set(id,{id,ids:omitted.slice(),gap:true,lane});out.push(id);omitted=[];}
+ ids.forEach((id,j)=>{const r=byId.get(id);if(mode==='key'&&j!==0&&j!==ids.length-1&&r.tag!=='key'&&r.tag!=='variant'&&!mandatory.has(id)&&!pairMap.has(id)){omitted.push(id);return;}flush();out.push(viewId(id));nodeFor(viewId(id));});flush();return out;
+}
+function rowAt(items,anchor,chapter){const r={items:items||[],anchor,chapter};graphRows.push(r);return r;}
+function put(row,id,col,role,laneTitle){nodeFor(id);row.items.push({id,col,role,laneTitle});}
+function single(ids,segment,anchor,chapter){const list=collapse(ids,'trunk',segment);list.forEach((id,i)=>{const r=rowAt([],i===0?anchor:null,i===0?chapter:null);put(r,id,3);
+ const side={
+ 'shared-3':[['others-0',2,'Mother of Perez and Zerah']],
+ 'shared-4':[['others-1',4,'Son of Judah and Tamar · twin of Perez']],
+ 'shared-9':[['others-2',2,'Mother of Boaz']],
+ 'shared-10':[['others-3',2,'Mother of Obed']],
+ 'shared-13':[['others-4',2,'Mother of Solomon'],['others-5',1,'Husband of Solomon’s mother before David']]
+ }[id]||[];side.forEach(([k,c,role])=>put(r,k,c,role));
+ if(id==='shared-13'){r.anchor='gene-split';r.chapter='DAVID · THE TWO GOSPEL LINES DIVERGE BELOW';}
+ });return list;}
+function parallel(m,l,segment,titles){const left=collapse(m,'matthew',segment),right=collapse(l,'luke',segment);const count=Math.max(left.length,right.length);
+ const rows=Array.from({length:count},()=>rowAt([]));const slot=(i,len)=>len===1?0:Math.round(i*(count-1)/(len-1));
+ left.forEach((id,i)=>put(rows[slot(i,left.length)],id,2,null,i===0&&titles?'Matthew · Solomon':''));
+ right.forEach((id,i)=>put(rows[slot(i,right.length)],id,4,null,i===0&&titles?'Luke · Nathan':''));
+ return {left,right};}
+function mergeEdge(a,b,lane){if(a===b)return;const x=graphNodes.get(a),y=graphNodes.get(b);
+ const actual=data.edges.filter(e=>x.ids.includes(e.parent)&&y.ids.includes(e.child)&&e.tradition===(lane==='matthew'?'Matthew':'Luke'));
+ const gap=x.gap||y.gap;const uncertain=!!pairRecords[a]||!!pairRecords[b]||actual.some(e=>e.type==='supposed')||b==='joseph';
+ const e=visualEdges.find(e=>e.a===a&&e.b===b&&e.kind==='descent');
+ if(e){e.lanes.add(lane);e.actual.push(...actual);e.gap=e.gap||gap;e.uncertain=e.uncertain||uncertain;}
+ else visualEdges.push({a,b,kind:'descent',lanes:new Set([lane]),actual,gap,uncertain});
+}
+function sequence(ids,lane){for(let i=1;i<ids.length;i++)mergeEdge(ids[i-1],ids[i],lane);}
+function relationEdges(){
+ for(const e of data.edges){if(e.type!=='mother'&&e.child!=='others-1')continue;visualEdges.push({a:viewId(e.parent),b:viewId(e.child),kind:e.type==='mother'?'mother':'father',lanes:new Set(['matthew']),actual:[e]});}
+ for(const m of data.marriages)visualEdges.push({a:m.a,b:m.b,kind:'marriage',lanes:new Set(),actual:[m]});
+}
+function buildGraph(){
+ graphNodes=new Map();visualEdges=[];graphRows=[];
+ const early=single(data.chains.early,'early','gene-creation','CREATION · LUKE 3:34–38');
+ const trunk=single(data.chains.shared,'trunk','gene-promise','ABRAHAM · MATTHEW AND LUKE SHARE THE LINE');
+ const before=parallel(data.chains.matthew.slice(0,14),data.chains.luke.slice(0,20),'before',true);
+ const s=rowAt([],'gene-reconnect','EXILE · BOTH GOSPELS NAME SHEALTIEL AND ZERUBBABEL');put(s,'pair-shealtiel',3);
+ const z=rowAt([]);put(z,'pair-zerubbabel',3);
+ const after=parallel(data.chains.matthew.slice(16),data.chains.luke.slice(22),'after',false);
+ const parents=rowAt([],'gene-arrival','ARRIVAL · JOSEPH AND MARY');put(parents,'joseph',3,'Husband of Mary · supposed father of Jesus in Luke');put(parents,'others-6',4,'Mother of Jesus');
+ const end=rowAt([]);put(end,'jesus',3,'Born of Mary · Jesus Christ');
+ sequence([...early,...trunk],'luke');
+ sequence([...trunk,...before.left,'pair-shealtiel','pair-zerubbabel',...after.left,'joseph'],'matthew');
+ sequence([trunk.at(-1),...before.right,'pair-shealtiel','pair-zerubbabel',...after.right,'joseph','jesus'],'luke');
+ relationEdges();
+ return {early,trunk,before,after};
+}
+function incomingLabels(node){
+ const ids=node.ids;const incoming=data.edges.filter(e=>ids.includes(e.child));
+ return incoming.map(e=>{const p=byId.get(e.parent).name;
+ let label=e.type==='creator'?'Son of God (Creator)':e.type==='supposed'?'Supposed son of '+p:e.type==='mother'?'Mother: '+p:e.type==='father'?'Father / ancestor: '+p:'Son of '+p;
+ return {label,ref:e.ref,tradition:e.tradition};});
+}
+function familyCard(item){
+ const n=graphNodes.get(item.id);const wrap=make('div','gene-graph-card');wrap.dataset.graphId=item.id;wrap.style.gridColumn=String(item.col);
+ if(item.laneTitle){const label=make('div','gene-lane-title',item.laneTitle);label.style.setProperty('--mark',item.col===2?palette.matthew:palette.luke);wrap.append(label);}
+ if(n.gap){const gap=make('div','gene-gap',n.ids.length+' intermediate '+(n.ids.length===1?'name':'names')+' omitted in this view');gap.style.setProperty('--mark',n.lane==='trunk'?palette.shared:palette[n.lane]);wrap.append(gap);return wrap;}
+ const r=byId.get(n.ids[0]);let b=button(r,item.role);
+ if(pairRecords[item.id]){b.classList.add('gene-pair');b.style.setProperty('--mark',palette.shared);b.replaceChildren(make('strong','',r.name),make('small','',n.ids.flatMap(id=>byId.get(id).gospel).join(' · ')),make('span','gene-status','Both lists · likely shared person'));b.dataset.person=item.id;const fresh=b.cloneNode(true);fresh.addEventListener('click',()=>show(item.id,fresh));b=fresh;}
+ const labels=incomingLabels(n);for(const t of labels){const txt=make('span','gene-linktext',t.label+' · '+t.ref);txt.style.color=t.tradition==='Luke'?palette.luke:palette.matthew;b.append(txt);}
+ if(item.id==='others-5')b.append(make('span','gene-linktext','Matthew 1:6 · not Solomon’s father'));
+ wrap.append(b);
+ const note=data.unnamed.find(x=>x.id===item.id);if(note)wrap.append(make('p','gene-unnamed',note.text));
+ return wrap;
+}
+function drawGraph(){
+ drawFrame=0;if(!root.isConnected)return;const graph=el('gene-graph'),svg=el('gene-graph-wires');if(!graph||!svg)return;const bounds=graph.getBoundingClientRect();if(!bounds.width||!bounds.height)return;
+ svg.setAttribute('width',String(graph.clientWidth));svg.setAttribute('height',String(graph.scrollHeight));svg.setAttribute('viewBox','0 0 '+graph.clientWidth+' '+graph.scrollHeight);svg.replaceChildren();
+ const boxes=new Map();for(const card of graph.querySelectorAll('[data-graph-id]')){const b=(card.querySelector('button,.gene-gap')||card).getBoundingClientRect();boxes.set(card.dataset.graphId,{x:b.left-bounds.left+b.width/2,y:b.top-bounds.top,w:b.width,h:b.height});}
+ const ns='http://www.w3.org/2000/svg';
+ function path(d,color,dashed,width){const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',color);p.setAttribute('stroke-width',String(width||2));p.setAttribute('stroke-linejoin','round');p.setAttribute('stroke-linecap','round');if(dashed)p.setAttribute('stroke-dasharray','6 5');svg.append(p);}
+ function dot(x,y,color){const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','3');c.setAttribute('fill',color);svg.append(c);}
+ const sorted=visualEdges.slice().sort((a,b)=>Number(a.kind!=='descent')-Number(b.kind!=='descent'));
+ for(const e of sorted){const a=boxes.get(e.a),b=boxes.get(e.b);if(!a||!b)continue;
+ const shared=e.lanes.size===2;const color=e.kind==='mother'?palette.mother:e.kind==='marriage'?palette.marriage:e.kind==='father'?palette.matthew:shared?palette.shared:palette[[...e.lanes][0]];
+ if(e.kind==='marriage'){const dir=b.x>a.x?1:-1,ax=a.x+dir*a.w/2,bx=b.x-dir*b.w/2,ay=a.y+a.h/2,by=b.y+b.h/2;path('M'+ax+' '+ay+' H'+((ax+bx)/2)+' V'+by+' H'+bx,color,true,1.6);continue;}
+ const ay=a.y+a.h,by=b.y;let ax=a.x,bx=b.x;
+ // Separate colored entries to/from the paired records and Joseph.
+ if(!shared&&e.kind==='descent'){const lane=[...e.lanes][0],shift=lane==='matthew'?-12:12;if(pairRecords[e.a]||e.a==='shared-13')ax+=shift;if(pairRecords[e.b]||e.b==='joseph')bx+=shift;}
+ const mid=ay+(by-ay)*(e.kind==='mother'?.68:e.kind==='father'?.36:.5);
+ const d=Math.abs(ax-bx)<1?'M'+ax+' '+ay+' V'+by:'M'+ax+' '+ay+' V'+mid+' H'+bx+' V'+by;
+ path(d,color,e.gap||e.uncertain||false,e.kind==='descent'?2.5:1.8);
+ if(e.kind==='descent'&&!e.gap&&!e.uncertain&&Math.abs(ax-bx)>1)dot(ax,mid,color);
+ }
+}
+function scheduleDraw(){if(!drawFrame)drawFrame=requestAnimationFrame(drawGraph);}
+function render(){
+ const built=buildGraph();const rows=el('gene-graph-rows');rows.replaceChildren();
+ for(const row of graphRows){const div=make('div','gene-graph-row');if(row.anchor)div.id=row.anchor;if(row.chapter)div.append(make('div','gene-chapter',row.chapter));for(const item of row.items)div.append(familyCard(item));rows.append(div);}
+ const visible=new Set([...graphNodes.values()].filter(n=>!n.gap).flatMap(n=>n.ids));
+ el('gene-count').textContent=data.records.length+' Scripture-grounded entries · '+(mode==='key'?visible.size+' shown; intermediate names collapsed.':'All entries shown in a single continuous tree.');
+ if(mode==='all'&&visible.size!==data.records.length)throw Error('Genealogy layout lost records: '+visible.size);
+ if(resizeObserver)resizeObserver.disconnect();if(typeof ResizeObserver==='function'){resizeObserver=new ResizeObserver(scheduleDraw);resizeObserver.observe(rows);}
+ scheduleDraw();return built;
+}
+el('gene-center').addEventListener('click',()=>{const sc=el('gene-graph-scroll');sc.scrollTo({left:(sc.scrollWidth-sc.clientWidth)/2,behavior:'auto'});});
+root.querySelectorAll('.gene-jump a').forEach(a=>a.addEventListener('click',e=>{const target=root.querySelector(a.getAttribute('href'));if(!target)return;e.preventDefault();target.scrollIntoView({block:'start',behavior:'auto'});}));
+function showFamily(r,ids=[r.id]){const panel=el('gene-family');panel.replaceChildren();const found=data.edges.filter(e=>ids.includes(e.parent)||ids.includes(e.child));for(const e of found){const outgoing=ids.includes(e.parent),other=byId.get(outgoing?e.child:e.parent);let label;if(e.type==='creator')label=outgoing?'Creator of':'Created by; son of';else if(e.type==='supposed')label=outgoing?'Supposed father of':'Supposed son of';else if(e.type==='mother')label=outgoing?'Mother of':'Mother';else if(e.type==='father')label=outgoing?'Father / ancestor of':'Father / ancestor';else label=outgoing?'Listed father / ancestor of':'Son of';const b=make('button','');b.type='button';b.append(make('strong','',label+': '+other.name),make('small','',e.ref+' · '+e.tradition));b.addEventListener('click',()=>show(viewId(other.id)));panel.append(b);}
 for(const m of data.marriages.filter(x=>x.a===r.id||x.b===r.id)){const other=byId.get(m.a===r.id?m.b:m.a);const b=make('button','');b.type='button';b.append(make('strong','',(m.former?'Former marital relationship: ':'Spouse: ')+other.name),make('small','',m.ref));b.addEventListener('click',()=>show(other.id));panel.append(b);}
 const n=data.unnamed.find(x=>x.id===r.id);if(n)panel.append(make('p','gene-family-note',n.text));
 if(r.id!=='early-0'&&r.id!=='early-1'&&r.id!=='joseph'&&!data.edges.some(e=>e.child===r.id&&e.type==='mother'))panel.append(make('p','gene-family-note','Mother not named in these genealogy passages.'));
 if(!panel.children.length)panel.append(make('p','gene-family-note','No further family relationship stated in these passages.'));
 }
 function refs(node,items){node.replaceChildren();if(!items.length){node.append(make('p','gene-ref-empty','No securely identified Old Testament passage for this entry.'));return;}for(const ref of items){const a=make('a','',ref.replace(/^@/,''));a.href=ref.startsWith('@')?'https://adfonteslibrary.org/genesis-11':'https://www.biblegateway.com/passage/?search='+encodeURIComponent(ref)+'&version=NIV';a.target='_blank';a.rel='noopener noreferrer';node.append(a);}}
-function show(id,trigger){const r=byId.get(id);if(!r)return;if(trigger&&!dialog.open)returnFocus=trigger;selected=id;el('gene-dialog-label').textContent=groups[r.group]+' / '+status(r);el('gene-dialog-title').textContent=r.name;el('gene-dialog-story').textContent=r.desc;showFamily(r);refs(el('gene-gospel-refs'),r.gospel);refs(el('gene-ot-refs'),r.ot);el('gene-related-refs-wrap').hidden=!r.related;refs(el('gene-related-refs'),r.related||[]);const nav=el('gene-dialog-nav');nav.replaceChildren();let seq=data.chains[r.group];if(r.group==='early')seq=[...seq,data.chains.shared[0]];if(r.group==='shared')seq=[data.chains.early.at(-1),...seq];if(r.group==='matthew'||r.group==='luke')seq=[data.chains.shared.at(-1),...seq,'joseph'];if(seq){const i=seq.indexOf(id);for(const [label,key] of [['← Previous',seq[i-1]],['Next →',seq[i+1]]]){if(!key)continue;const b=make('button','',label+': '+byId.get(key).name);b.type='button';b.addEventListener('click',()=>show(key));nav.append(b);}}if(!dialog.open)dialog.showModal();el('gene-close').focus();dialog.scrollTop=0;}
+function show(id,trigger){const ids=recordIds(viewId(id)),r=byId.get(ids[0]);if(!r)return;if(trigger&&!dialog.open)returnFocus=trigger;selected=viewId(id);
+ const paired=ids.length>1;el('gene-dialog-label').textContent=paired?'MATTHEW AND LUKE / LIKELY SHARED IDENTIFICATION':groups[r.group]+' / '+status(r);el('gene-dialog-title').textContent=r.name;
+ el('gene-dialog-story').textContent=paired?(r.name==='Shealtiel'?'Both Gospels name Shealtiel before Zerubbabel, but Matthew lists Jeconiah as his predecessor and Luke lists Neri. Chronicles associates Shealtiel with Jeconiah. The shared identification is likely, not a proven reconciliation.':'Both Gospels name Zerubbabel after Shealtiel. Ezra and Haggai call Zerubbabel Shealtiel’s son, while Chronicles lists Pedaiah as his father. Matthew continues through Abihud and Luke through Rhesa. The records remain distinct even when aligned here.'):r.desc;
+ showFamily(r,ids);
+ const all=ids.map(i=>byId.get(i));refs(el('gene-gospel-refs'),[...new Set(all.flatMap(x=>x.gospel))]);refs(el('gene-ot-refs'),[...new Set(all.flatMap(x=>x.ot))]);el('gene-related-refs-wrap').hidden=!r.related;refs(el('gene-related-refs'),r.related||[]);
+ const nav=el('gene-dialog-nav');nav.replaceChildren();
+ if(paired){nav.append(make('p','gene-pair-note','The family links above retain each Gospel’s separate source. Select a relative to continue along that recorded branch.'));}
+ else {let seq=data.chains[r.group];if(r.group==='early')seq=[...seq,data.chains.shared[0]];if(r.group==='shared')seq=[data.chains.early.at(-1),...seq];if(r.group==='matthew'||r.group==='luke')seq=[data.chains.shared.at(-1),...seq,'joseph'];if(seq){const i=seq.indexOf(r.id);for(const [label,key] of [['← Previous',seq[i-1]],['Next →',seq[i+1]]]){if(!key)continue;const b=make('button','',label+': '+byId.get(key).name);b.type='button';b.addEventListener('click',()=>show(viewId(key)));nav.append(b);}}}
+ if(!dialog.open)dialog.showModal();el('gene-close').focus();dialog.scrollTop=0;
+}
 el('gene-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});dialog.addEventListener('close',()=>{if(returnFocus?.isConnected)returnFocus.focus();returnFocus=null;selected=null;});
 root.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;root.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
-el('gene-query').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();const results=el('gene-search');results.replaceChildren();if(!q)return;const found=data.records.filter(r=>(r.name+(r.id==='others-4'?' Bathsheba':'' )).toLowerCase().includes(q));if(!found.length){results.append(make('p','gene-meta','No matching name.'));return;}found.slice(0,20).forEach(r=>{const b=make('button','',r.name+' · '+r.gospel[0]);b.type='button';b.addEventListener('click',()=>show(r.id,b));results.append(b);});if(found.length>20)results.append(make('span','gene-meta','Refine the search to see more.'));});
+el('gene-query').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();const results=el('gene-search');results.replaceChildren();if(!q)return;const found=data.records.filter(r=>(r.name+(r.id==='others-4'?' Bathsheba':'' )).toLowerCase().includes(q));if(!found.length){results.append(make('p','gene-meta','No matching name.'));return;}[...new Set(found.map(r=>viewId(r.id)))].slice(0,20).forEach(id=>{const rs=recordIds(id).map(k=>byId.get(k));const b=make('button','',rs[0].name+' · '+rs.map(r=>r.gospel[0]).join(' / '));b.type='button';b.addEventListener('click',()=>show(id,b));results.append(b);});if(found.length>20)results.append(make('span','gene-meta','Refine the search to see more.'));});
 render();
+requestAnimationFrame(()=>{if(!root.isConnected)return;const sc=el('gene-graph-scroll');sc.scrollLeft=(sc.scrollWidth-sc.clientWidth)/2;scheduleDraw();});
 })();
 </script></body></html>
