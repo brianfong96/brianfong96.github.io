@@ -88,6 +88,7 @@ const siteData = {
     },
     // ~/posts/<slug>/ — each folder is a topic with its own page.
     folders: [
+        { slug: 'faith', name: 'Faith', description: 'Interactive Bible studies, Scripture, theology, and the connected story of redemption.' },
         { slug: 'computer-science', name: 'Computer Science', description: 'Interactive tutorials on data structures and analytics, with explanations, pseudocode, and animations.' },
         { slug: 'technology', name: 'Technology', description: 'Systems, security, AI, their limits, and their human consequences.' },
         { slug: 'finance', name: 'Finance', description: 'Companies, capital, market expectations, and the quality of reported earnings.' },
@@ -97,6 +98,14 @@ const siteData = {
         { slug: 'recipes', name: 'Recipes', description: 'Drinks, flavors, and practical guides to making them.' }
     ],
     posts: [
+        {
+            title: 'The Story Before Christmas: Jesus’ Genealogy',
+            url: 'blog/jesus-genealogy/index.html',
+            description: 'Explore the complete genealogies in Matthew and Luke with clickable ancestors, Old Testament stories, Scripture references, and Advent discussion questions.',
+            category: 'Faith',
+            folder: 'faith',
+            date: '2026-12-10'
+        },
         {
             title: 'NVIDIA and Jensen Huang: Congressional Investigation Tracker',
             url: 'blog/nvidia-jensen-huang-hearing/index.html',
@@ -261,7 +270,7 @@ const siteData = {
         {
             title: 'Posts',
             url: 'posts.html',
-            description: 'Tutorials, research, and guides across computer science, technology, finance, personal systems, civic infrastructure, current news, and recipes.',
+            description: 'Tutorials, research, and guides across computer science, technology, finance, personal systems, civic infrastructure, current news, faith, and recipes.',
             section: 'Pages'
         },
         {
