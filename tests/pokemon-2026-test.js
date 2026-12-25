@@ -12,7 +12,7 @@ const executablePath = [
     'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
     'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
 ].find((candidate) => candidate && fs.existsSync(candidate));
-const types = { '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png' };
+const types = { '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const card = (id) => R.CARDS.find((c) => c.id === id);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -77,6 +77,19 @@ async function testPage(browser, base, viewport, name) {
         await page.waitForFunction((l) => [...document.querySelectorAll('#walk .btn')].some((b) => b.textContent === l && !b.disabled), { timeout: 6000 }, label);
         await page.$$eval('#walk .btn', (els, l) => els.find((b) => b.textContent === l).click(), label);
     };
+    // On phones the game must fit between the timer and the tab bar, with no text cut off.
+    const fits = async (sel, when) => {
+        if (name === 'desktop') return;
+        await sleep(700);
+        const r = await page.evaluate((q) => {
+            const box = (e) => document.querySelector(e).getBoundingClientRect();
+            const el = document.querySelector(q);
+            const d = el.querySelector('.dialog');
+            const kids = [...el.querySelectorAll('.pcard, .btn, .dialog, .field')].map((k) => k.getBoundingClientRect()).filter((k) => k.height);
+            return { top: box(q).top - box('.bar-clock').bottom, bottom: box('.bar-links').top - box(q).bottom, inside: kids.every((k) => k.bottom <= box(q).bottom + 1 && k.right <= innerWidth), text: d.scrollHeight - d.clientHeight, spill: el.scrollHeight - el.clientHeight };
+        }, sel);
+        assert.ok(r.top >= -1 && r.bottom >= -1 && r.inside && r.text <= 1 && r.spill <= 1, `${name}: ${when} does not fit ${JSON.stringify(r)}`);
+    };
     const showWalk = () => page.evaluate(() => document.querySelector('#walk').scrollIntoView({ behavior: 'instant', block: 'end' }));
     await showWalk();
     await shot('walk-start');
@@ -90,11 +103,13 @@ async function testPage(browser, base, viewport, name) {
         }
         if (i === 2) await walkPress('Check damage');
         await page.waitForFunction((r) => document.querySelector('#rule-list .on')?.dataset.rule === r, { timeout: 4000 }, rules[i]);
-        if (i === 0 || i === 2) { await sleep(900); await showWalk(); await shot(`walk-${i + 1}`); }
+        await fits('#walk', `round ${i + 1}`);
+        if (i === 0 || i === 2) { await sleep(500); if (name === 'desktop') await showWalk(); await shot(`walk-${i + 1}`); }
     }
     await walkPress('Flip card 5');
     await walkPress('I win');
-    assert.match(await walkSay(), /^Not quite\. Rival wins\. Rule 1: Venusaur's weakness is fire/);
+    assert.match(await walkSay(), /^Not quite\. Rival wins\. Rule 1: Venusaur is weak to fire/);
+    await fits('#walk', 'the guess answer');
     await walkPress('Flip card 6');
     await sleep(900);
     await shot('walk-guess');
@@ -107,7 +122,7 @@ async function testPage(browser, base, viewport, name) {
     await press('#walk .self .tcard:nth-child(1)');
     await press('#walk .self .tcard:nth-child(3)');
     assert.match(await page.$eval('#walk .self .tcard:nth-child(3)', (e) => e.getAttribute('aria-label')), /Squirtle/);
-    await sleep(600);
+    await fits('#walk', 'the tiebreak set-up');
     await shot('walk-tiebreak');
     await walkPress('Place face down');
     for (let i = 1; i <= 4; i++) await walkPress(`Flip card ${i}`);
@@ -161,7 +176,8 @@ async function testPage(browser, base, viewport, name) {
             const b = document.querySelector('.arena-foot .btn');
             return b && !b.disabled && b.textContent === `Flip card ${n}`;
         }, { timeout: 9000 }, i);
-        await page.evaluate(() => document.querySelector('.arena').scrollIntoView({ behavior: 'instant', block: 'center' }));
+        if (name === 'desktop') await page.evaluate(() => document.querySelector('.arena').scrollIntoView({ behavior: 'instant', block: 'center' }));
+        if (i === 1 || i === 4) await fits('.arena', `practice flip ${i}`);
         await press('.arena-foot .btn');
         if (i === 3) { await sleep(1300); await shot('flip'); }
     }
@@ -199,8 +215,8 @@ async function testPage(browser, base, viewport, name) {
         const base = `http://127.0.0.1:${server.address().port}`;
         await Promise.all([
             testPage(one, base, { width: 1440, height: 900 }, 'desktop'),
-            testPage(two, base, { width: 390, height: 844, isMobile: true, hasTouch: true }, 'phone'),
-            testPage(three, base, { width: 320, height: 640, isMobile: true, hasTouch: true }, 'small')
+            testPage(two, base, { width: 390, height: 664, isMobile: true, hasTouch: true }, 'phone'),
+            testPage(three, base, { width: 320, height: 568, isMobile: true, hasTouch: true }, 'small')
         ]);
         console.log('pokemon-2026: rules, desktop and phone passed');
     } finally {

@@ -8,22 +8,22 @@
 
   // Demo cards: stats are simplified. `weak` is the type that beats this card.
   const CARDS = [
-    { id: 6, name: "Charizard", attack: "Fire Spin", type: "fire", weak: "water", hp: 150, dmg: 200 },
-    { id: 7, name: "Squirtle", attack: "Water Gun", type: "water", weak: "lightning", hp: 60, dmg: 20 },
-    { id: 9, name: "Blastoise", attack: "Hydro Pump", type: "water", weak: "lightning", hp: 160, dmg: 120 },
-    { id: 4, name: "Charmander", attack: "Ember", type: "fire", weak: "water", hp: 70, dmg: 30 },
-    { id: 3, name: "Venusaur", attack: "Solar Beam", type: "grass", weak: "fire", hp: 160, dmg: 110 },
-    { id: 1, name: "Bulbasaur", attack: "Vine Whip", type: "grass", weak: "fire", hp: 70, dmg: 20 },
-    { id: 25, name: "Pikachu", attack: "Thunder Shock", type: "lightning", weak: "fighting", hp: 60, dmg: 30 },
-    { id: 26, name: "Raichu", attack: "Thunderbolt", type: "lightning", weak: "fighting", hp: 120, dmg: 90 },
-    { id: 27, name: "Sandshrew", attack: "Scratch", type: "fighting", weak: "psychic", hp: 70, dmg: 30 },
-    { id: 67, name: "Machoke", attack: "Karate Chop", type: "fighting", weak: "psychic", hp: 100, dmg: 60 },
-    { id: 448, name: "Lucario", attack: "Aura Sphere", type: "fighting", weak: "psychic", hp: 130, dmg: 100 },
-    { id: 94, name: "Gengar", attack: "Shadow Ball", type: "psychic", weak: "darkness", hp: 130, dmg: 100 },
-    { id: 197, name: "Umbreon", attack: "Feint Attack", type: "darkness", weak: "grass", hp: 110, dmg: 80 },
-    { id: 133, name: "Eevee", attack: "Quick Attack", type: "normal", weak: "fighting", hp: 60, dmg: 20 },
-    { id: 143, name: "Snorlax", attack: "Body Slam", type: "normal", weak: "fighting", hp: 150, dmg: 130 },
-    { id: 149, name: "Dragonite", attack: "Dragon Claw", type: "dragon", weak: null, hp: 160, dmg: 140 },
+    { id: 6, stage: 2, kind: "Flame", name: "Charizard", attack: "Fire Spin", type: "fire", weak: "water", hp: 150, dmg: 200 },
+    { id: 7, stage: 0, kind: "Tiny Turtle", name: "Squirtle", attack: "Water Gun", type: "water", weak: "lightning", hp: 60, dmg: 20 },
+    { id: 9, stage: 2, kind: "Shellfish", name: "Blastoise", attack: "Hydro Pump", type: "water", weak: "lightning", hp: 160, dmg: 120 },
+    { id: 4, stage: 0, kind: "Lizard", name: "Charmander", attack: "Ember", type: "fire", weak: "water", hp: 70, dmg: 30 },
+    { id: 3, stage: 2, kind: "Seed", name: "Venusaur", attack: "Solar Beam", type: "grass", weak: "fire", hp: 160, dmg: 110 },
+    { id: 1, stage: 0, kind: "Seed", name: "Bulbasaur", attack: "Vine Whip", type: "grass", weak: "fire", hp: 70, dmg: 20 },
+    { id: 25, stage: 0, kind: "Mouse", name: "Pikachu", attack: "Thunder Shock", type: "lightning", weak: "fighting", hp: 60, dmg: 30 },
+    { id: 26, stage: 1, kind: "Mouse", name: "Raichu", attack: "Thunderbolt", type: "lightning", weak: "fighting", hp: 120, dmg: 90 },
+    { id: 27, stage: 0, kind: "Mouse", name: "Sandshrew", attack: "Scratch", type: "fighting", weak: "psychic", hp: 70, dmg: 30 },
+    { id: 67, stage: 1, kind: "Superpower", name: "Machoke", attack: "Karate Chop", type: "fighting", weak: "psychic", hp: 100, dmg: 60 },
+    { id: 448, stage: 1, kind: "Aura", name: "Lucario", attack: "Aura Sphere", type: "fighting", weak: "psychic", hp: 130, dmg: 100 },
+    { id: 94, stage: 2, kind: "Shadow", name: "Gengar", attack: "Shadow Ball", type: "psychic", weak: "darkness", hp: 130, dmg: 100 },
+    { id: 197, stage: 1, kind: "Moonlight", name: "Umbreon", attack: "Feint Attack", type: "darkness", weak: "grass", hp: 110, dmg: 80 },
+    { id: 133, stage: 0, kind: "Evolution", name: "Eevee", attack: "Quick Attack", type: "normal", weak: "fighting", hp: 60, dmg: 20 },
+    { id: 143, stage: 0, kind: "Sleeping", name: "Snorlax", attack: "Body Slam", type: "normal", weak: "fighting", hp: 150, dmg: 130 },
+    { id: 149, stage: 2, kind: "Dragon", name: "Dragonite", attack: "Dragon Claw", type: "dragon", weak: null, hp: 160, dmg: 140 },
   ];
 
   const totalHp = (deck) => deck.reduce((sum, c) => sum + c.hp, 0);

@@ -107,16 +107,27 @@
   function say(el, text) {
     clearInterval(typing.get(el));
     if (calm) { el.textContent = text; return; }
-    el.innerHTML = '<span class="typed" aria-hidden="true"></span><span class="sr"></span>';
-    const [typed, sr] = el.children;
+    // The untyped part is laid out but invisible, so the box never changes size mid-sentence.
+    el.innerHTML = '<span aria-hidden="true"><span></span><span style="visibility:hidden"></span></span><span class="sr"></span>';
+    const [typed, rest] = el.firstChild.children;
+    const sr = el.lastChild;
     sr.textContent = text;
     sr.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)";
+    rest.textContent = text;
     let i = 0;
     typing.set(el, setInterval(() => {
-      typed.textContent = text.slice(0, (i += 2));
+      i += 2;
+      typed.textContent = text.slice(0, i);
+      rest.textContent = text.slice(i);
       if (i >= text.length) clearInterval(typing.get(el));
     }, 22));
   }
+
+  // Phones: line a game up between the timer and the tab bar.
+  const phone = matchMedia("(max-width: 560px)");
+  const fit = (el) => {
+    if (phone.matches) el.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+  };
 
   /* ---------- Hero attacks ---------- */
   const heroSay = $("#hero-say");
@@ -297,15 +308,20 @@
     return `<svg class="sym" style="--s:${s};--g:${g}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   };
   const cap = (t) => t[0].toUpperCase() + t.slice(1);
-  function face(c, live = false) {
-    const cost = Math.min(4, Math.max(1, Math.ceil(c.dmg / 45)));
-    return `<span class="inner"><span class="front">
-      <span class="c-head"><b class="field-ring" data-stat="name">${c.name}</b><span class="c-hp field-ring" data-stat="hp">${c.hp} <i>HP</i></span><span class="c-type field-ring" data-stat="type">${sym(c.type)}</span></span>
-      <span class="c-art${live ? "" : " pixel"}"><img src="${live ? moving(c.id) : still(c.id)}" alt=""></span>
-      <span class="c-no">No. ${String(c.id).padStart(3, "0")}</span>
-      <span class="c-move"><span class="c-cost">${sym(c.type).repeat(Math.min(cost, 2))}</span><span class="c-name">${c.attack}</span><span class="c-dmg field-ring" data-stat="damage">${c.dmg}<i>dmg</i></span></span>
-      <span class="c-foot"><span class="field-ring" data-stat="weakness">weakness ${c.weak ? `${sym(c.weak)}<span class="c-times">×2</span>` : "none"}</span></span>
-    </span><span class="back"><span class="ball"></span></span></span>`;
+  const ART = `${SPRITES}other/official-artwork/`;
+  const STAGES = ["BASIC", "STAGE 1", "STAGE 2"];
+  function face(c) {
+    const cost = c.dmg >= 60 ? 2 : 1;
+    const retreat = Math.min(3, Math.ceil(c.hp / 60));
+    const no = String(c.id).padStart(3, "0");
+    return `<span class="inner"><span class="front"><span class="c-body">
+      <span class="c-head"><span class="c-stage">${STAGES[c.stage]}</span><b class="field-ring" data-stat="name">${c.name}</b><span class="c-hp field-ring" data-stat="hp">${c.hp}<i>HP</i></span><span class="c-type field-ring" data-stat="type">${sym(c.type)}</span></span>
+      <span class="c-art"><span class="c-scene" style="background-image:url(cards/${c.type}.webp)"><img src="${ART}${c.id}.png" alt="" width="475" height="475" loading="lazy" style="animation-delay:-${c.id % 7 * 0.6}s"></span></span>
+      <span class="c-no">NO. ${no} ${c.kind} Pokémon</span>
+      <span class="c-move"><span class="c-cost">${sym(c.type).repeat(cost)}</span><span class="c-name">${c.attack}</span><span class="c-dmg field-ring" data-stat="damage">${c.dmg}<i>dmg</i></span></span>
+      <span class="c-foot"><span class="field-ring" data-stat="weakness">weakness ${c.weak ? `${sym(c.weak)}<span class="c-times">×2</span>` : "none"}</span><span class="c-retreat">retreat ${sym("normal").repeat(retreat)}</span></span>
+      <span class="c-print"><span>67 New Year practice card</span><span>${no} ★</span></span>
+    </span></span><span class="back"></span></span>`;
   }
   const RING = '<svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="50" ry="50" pathLength="1" transform="rotate(-100 50 50)"/><ellipse cx="50" cy="50" rx="50" ry="50" pathLength="1" transform="rotate(-100 50 50)"/></svg>';
   const circle = (el, stat) => $(`[data-stat=${stat}]`, el).insertAdjacentHTML("beforeend", RING);
@@ -334,14 +350,14 @@
     // Both decks are legal. The six rounds end 2 to 2 with two ties.
     const MINE = [7, 133, 149, 25, 3, 67].map(card);
     const RIVAL = [6, 197, 9, 25, 4, 67].map(card);
-    const art = (c) => face(c, true);
+    const art = (c) => face(c);
     const label = (c) => `${c.name}, ${c.type}, ${c.hp} HP, attack ${c.dmg}, weak to ${c.weak || "nothing"}`;
     const down = (c) => `<div class="pcard tcard down" data-type="${c.type}">${art(c)}</div>`;
     const names = { a: "You win", b: "Rival wins", tie: "It's a tie" };
     const why = (a, b, { winner, reason }) => {
       const [w, l] = winner === "b" ? [b, a] : [a, b];
       return {
-        weakness: `${l.name}'s weakness is ${w.type}, and ${w.name} is a ${w.type} type. ${w.name} wins${w.hp < l.hp ? `, even with ${l.hp - w.hp} less HP` : ""}!`,
+        weakness: `${l.name} is weak to ${w.type}, so ${w.name} wins${w.hp < l.hp ? `, even with ${l.hp - w.hp} less HP` : ""}!`,
         hp: `HP. ${w.name} has more, ${w.hp} to ${l.hp}, so ${w.name} wins!`,
         damage: `attack damage. ${w.name} hits harder, ${w.dmg} to ${l.dmg}, so ${w.name} wins!`,
         same: "it's the same card. No point, and both stay face up.",
@@ -400,6 +416,7 @@
         if (busy) return;
         busy = true;
         lock();
+        fit(root);
         dropLoser();
         light(null);
         clearRings(root);
@@ -432,13 +449,13 @@
           clearRings(root);
           light("hp");
           cards.forEach((el) => circle(el, "hp"));
-          tell(`Rule 2: HP. Both have ${ca.hp}, so go to the next rule.`);
+          tell(`Rule 2: HP. Both have ${ca.hp}, so check damage.`);
           choices([["Check damage", checkDamage]]);
         };
         if (result.reason === "weakness" || result.reason === "same") return resolve(ca, cb, result, "");
         light("weakness");
         cards.forEach((el) => { circle(el, "type"); circle(el, "weakness"); });
-        tell("Rule 1: compare each weakness with the other card's type. No match, so go to the next rule.");
+        tell("Rule 1: compare each weakness with the other card's type. No match, so check HP.");
         choices([["Check HP", checkHp]]);
       }
       async function resolve(ca, cb, result, lead) {
@@ -604,6 +621,7 @@
         <button class="btn" type="button" data-do="go">Place face down</button>
       </div>`;
     const hand = $(".hand", game);
+    fit(help);
     const draw = (focus) => {
       hand.innerHTML = order.map((c, i) => `<button class="pcard" type="button" data-i="${i}" data-type="${c.type}" aria-pressed="${i === held}" aria-label="Position ${i + 1}: ${describe(c)}">${face(c)}</button>`).join("");
       if (focus != null) hand.children[focus].focus({ preventScroll: true });
@@ -659,6 +677,7 @@
     let turn = 0;
     let a = 0;
     let b = 0;
+    fit($(".arena", game));
     say(text, "Your rival wants to battle!");
     btn.focus({ preventScroll: true });
 
