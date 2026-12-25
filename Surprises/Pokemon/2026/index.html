@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>67 New Year: Pokémon battles and potluck</title>
+  <meta name="description" content="Potluck and Pokémon card battles on Dec 31, 2026. Food at 7 pm.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ff7a3d">
+  <link rel="icon" type="image/png" href="../../../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#here">Skip to the details</a>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <header class="hero" id="top">
+    <div class="panel panel-fire" aria-hidden="true"></div>
+    <div class="panel panel-water" aria-hidden="true"></div>
+
+    <div class="fighters">
+      <button class="fighter six" type="button" data-attack="fire" aria-label="Charizard, number 6. Use Flamethrower">
+        <span class="lift">
+          <span class="digit" aria-hidden="true">6</span>
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="" width="475" height="475">
+        </span>
+        <span class="plate" aria-hidden="true"><b>Charizard</b><i>No.006</i><span class="hp"><span></span></span></span>
+      </button>
+      <button class="fighter seven" type="button" data-attack="water" aria-label="Squirtle, number 7. Use Water Gun">
+        <span class="lift">
+          <span class="digit" aria-hidden="true">7</span>
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" alt="" width="475" height="475">
+        </span>
+        <span class="plate" aria-hidden="true"><b>Squirtle</b><i>No.007</i><span class="hp"><span></span></span></span>
+      </button>
+    </div>
+
+    <div class="console">
+      <div class="dialog hero-dialog">
+        <h1>67 New Year: Pokémon battles and a potluck</h1>
+        <p class="when"><strong>Dec 31, 2026.</strong> Food at 7 pm, battles until midnight.</p>
+        <p class="say" id="hero-say" aria-live="polite">Tap a Pokémon to attack.</p>
+      </div>
+      <nav class="menu" aria-label="Main">
+        <a href="#battle">Try a battle</a>
+        <a href="#potluck">Bring food</a>
+        <a href="#here">Get here</a>
+        <a href="#prizes">See prizes</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="bar" aria-label="Sections">
+    <a class="bar-home" href="#top" aria-label="Back to top">67</a>
+    <div class="bar-links">
+      <a href="#here">Getting here</a>
+      <a href="#potluck">Potluck</a>
+      <a href="#rules">Rules</a>
+      <a href="#battle">Battle</a>
+      <a href="#prizes">Prizes</a>
+      <a href="#midnight">Midnight</a>
+    </div>
+    <p class="bar-clock"><span id="clock-label">Food in</span> <time id="clock">7 pm</time></p>
+  </nav>
+
+  <main>
+    <section class="here" id="here">
+      <div class="wrap here-grid">
+        <div>
+          <h2>Getting here</h2>
+          <address>6240 McKay Ave<br>Unit 602</address>
+          <dl class="facts">
+            <div><dt>Date</dt><dd>Thursday, Dec 31, 2026</dd></div>
+            <div><dt>Food</dt><dd>7 pm</dd></div>
+            <div><dt>Floor</dt><dd>Sixth</dd></div>
+            <div><dt>Buzzer</dt><dd>115, but it might be broken</dd></div>
+          </dl>
+          <p class="actions">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=6240+McKay+Ave+Burnaby+BC" target="_blank" rel="noopener">Open in Maps</a>
+            <button class="btn quiet" type="button" id="calendar">Add to calendar</button>
+          </p>
+        </div>
+
+        <div class="arrive">
+          <div class="intercom">
+            <output class="screen" id="buzz-screen" aria-live="polite">Unit 602</output>
+            <div class="keys" aria-hidden="true">
+              <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+            </div>
+            <button class="btn" type="button" id="buzz">Buzz 115</button>
+          </div>
+          <div class="lot-wrap">
+            <h3>4 parking spots</h3>
+            <p>First come, first served. Come early.</p>
+            <button class="lot" id="lot" type="button" aria-label="Four parking spots. Replay them filling up">
+              <span class="bay"><span class="ball"></span></span>
+              <span class="bay"><span class="ball"></span></span>
+              <span class="bay"><span class="ball"></span></span>
+              <span class="bay"><span class="ball"></span></span>
+              <span class="late"><span class="ball"></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="potluck" id="potluck">
+      <div class="wrap potluck-grid">
+        <div>
+          <h2>Bring something for the potluck</h2>
+          <p class="lede">Put your name and your dish on the sheet so we don't end up with nine bags of chips.</p>
+          <a class="btn big" href="https://docs.google.com/spreadsheets/d/1eJQHwqz4ncka4u5p-HFbYp0xyxxSyNQIx90_i8axsmE/edit?gid=0#gid=0" target="_blank" rel="noopener">Open the sign-up sheet</a>
+          <div class="feed" role="group" aria-label="Feed Snorlax">
+            <button type="button" data-food="food"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/leftovers.png" alt="" width="30" height="30">Food</button>
+            <button type="button" data-food="drink"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/soda-pop.png" alt="" width="30" height="30">Drink</button>
+            <button type="button" data-food="dessert"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/casteliacone.png" alt="" width="30" height="30">Dessert</button>
+            <button type="button" data-food="snacks"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/lava-cookie.png" alt="" width="30" height="30">Snacks</button>
+          </div>
+        </div>
+        <div class="snorlax">
+          <img id="snorlax" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png" alt="Snorlax" width="475" height="475" loading="lazy">
+          <p class="dialog" id="snorlax-say" aria-live="polite">A sleeping Snorlax blocks the buffet. Feed it something.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="rules" id="rules">
+      <div class="wrap">
+        <div class="deck-row">
+          <div>
+            <h2>Build a deck of 6 cards, 670 HP or less</h2>
+            <p class="lede">We're playing with real Pokémon cards, and they're provided, so you don't need to bring any. Pick 6 with a total HP of 670 or under, then lay them face down in any order you like.</p>
+          </div>
+          <form class="checker" id="checker">
+            <fieldset>
+              <legend>Add up your cards' HP</legend>
+              <div class="hp-inputs">
+                <label>Card 1<input type="number" inputmode="numeric" min="0" max="400" step="10" placeholder="HP"></label>
+                <label>Card 2<input type="number" inputmode="numeric" min="0" max="400" step="10" placeholder="HP"></label>
+                <label>Card 3<input type="number" inputmode="numeric" min="0" max="400" step="10" placeholder="HP"></label>
+                <label>Card 4<input type="number" inputmode="numeric" min="0" max="400" step="10" placeholder="HP"></label>
+                <label>Card 5<input type="number" inputmode="numeric" min="0" max="400" step="10" placeholder="HP"></label>
+                <label>Card 6<input type="number" inputmode="numeric" min="0" max="400" step="10" placeholder="HP"></label>
+              </div>
+            </fieldset>
+            <div class="meter"><span id="checker-fill"></span></div>
+            <output id="checker-out" aria-live="polite">0 of 670 HP</output>
+          </form>
+        </div>
+
+        <h2 class="flip-title">Flip one card at a time</h2>
+        <p class="lede">You both flip your next card together. Go down these rules and stop at the first one that decides it.</p>
+        <ol class="rule-list" id="rule-list">
+          <li data-rule="weakness"><h3>Weakness wins</h3><p>If one card is weak to the other card's type, it loses.</p></li>
+          <li data-rule="hp"><h3>Then more HP</h3><p>No weakness in play? The card with more HP wins.</p></li>
+          <li data-rule="damage"><h3>Then more damage</h3><p>Same HP? The higher attack damage wins.</p></li>
+          <li data-rule="same"><h3>Same card ties</h3><p>No point for anyone. Both cards stay face up.</p></li>
+        </ol>
+        <div class="walk" id="walk"></div>
+
+        <div class="after">
+          <div>
+            <h3>After each flip</h3>
+            <p>The winner gets 1 point and stays face up. The loser flips that card back down. Once all 6 cards have battled, more points wins.</p>
+          </div>
+          <div>
+            <h3>If the points are tied</h3>
+            <ol>
+              <li>Both players pick up the cards they still have face up (3 each after a 3 to 3 tie) and put them face down in any order.</li>
+              <li>Battle again with just those cards, same rules.</li>
+              <li>Still tied? Reshuffle your cards and have a rematch.</li>
+            </ol>
+            <p>If you both only have the same Pokémon left, nobody wins. You can try to battle again.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="battle" id="battle">
+      <div class="wrap">
+        <div class="battle-head">
+          <h2>Try a battle</h2>
+          <p class="lede" id="battle-help">Pick 6 cards without going over 670 HP.</p>
+        </div>
+        <div id="game" class="game">
+          <noscript><p>The practice battle needs JavaScript. All the rules are listed above.</p></noscript>
+        </div>
+        <p class="fine">Practice cards use simplified stats. On the night you get real cards, so use the HP, weakness and damage printed on them.</p>
+      </div>
+    </section>
+
+    <section class="prizes" id="prizes">
+      <div class="wrap">
+        <div class="prize-top">
+          <p class="cash" id="cash"><span>$</span><span>6</span><span>7</span></p>
+          <div>
+            <h2>Most chips before midnight wins $67</h2>
+            <p class="lede">The rest of the top 5 choose from the other prizes.</p>
+          </div>
+        </div>
+        <div class="chips">
+          <div class="chips-text">
+            <h3>Everyone starts with 3 chips</h3>
+            <p>Beat someone in a battle and you win a chip from them.</p>
+            <h3>Lost all your chips?</h3>
+            <p>1 shot = 1 chip. If you're the DD, get someone else to take the shot for you.</p>
+          </div>
+          <div class="chip-toy">
+            <div class="felt" id="felt" role="img" aria-label="3 chips"></div>
+            <p class="dialog" id="chip-say" aria-live="polite">You have 3 chips.</p>
+            <div class="chip-actions">
+              <button class="btn" type="button" data-chip="win">Win a battle</button>
+              <button class="btn" type="button" data-chip="lose">Lose a battle</button>
+              <button class="btn" type="button" data-chip="shot" disabled>Take a shot</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="midnight" id="midnight">
+      <div class="wrap">
+        <h2>At midnight, 2026 evolves</h2>
+        <p class="lede">Chips get counted before 12 am. Then we ring in 2027.</p>
+        <div class="evolve" id="evolve">
+          <div class="year" aria-hidden="true">202<span class="last"><span class="y6">6</span><span class="y7">7</span></span></div>
+          <div class="mons">
+            <img class="m26" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/26.png" alt="Raichu, Pokédex number 26" width="475" height="475" loading="lazy">
+            <img class="m27" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/27.png" alt="" width="475" height="475" loading="lazy">
+          </div>
+        </div>
+        <p class="dialog" id="evolve-say" aria-live="polite">Raichu is No.026. Guess who is No.027.</p>
+        <button class="btn big" type="button" id="evolve-btn">Preview midnight</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>A private party page made by a fan. Not affiliated with or endorsed by Nintendo, Creatures or GAME FREAK. Pokémon and its character names are their trademarks. Sprites from PokeAPI.</p>
+    <p><a href="../../Poker/2025/index.html">Last year: Pokémon Pack Poker 2025</a></p>
+  </footer>
+
+  <script src="battle-rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
