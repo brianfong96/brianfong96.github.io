@@ -69,6 +69,7 @@ async function testPage(browser, base, viewport, name) {
         await page.evaluate((i) => document.getElementById(i).scrollIntoView({ behavior: 'instant' }), id);
         await sleep(id === 'here' ? 3800 : 1500);
         await shot(id);
+        assert.equal(await page.$eval('.bar-links', (e) => getComputedStyle(e).visibility), 'visible', `${name}: nav hidden at #${id}`);
     }
     // Rules walkthrough: four explained flips, two guesses, then the tiebreak.
     const walkSay = () => text('#walk .dialog');
@@ -82,12 +83,18 @@ async function testPage(browser, base, viewport, name) {
     const rules = ['weakness', 'hp', 'damage', 'same'];
     for (let i = 0; i < 4; i++) {
         await walkPress(`Flip card ${i + 1}`);
+        if (i === 1 || i === 2) {
+            await page.waitForFunction(() => document.querySelectorAll('#walk .walk-row [data-stat=weakness] .ring').length === 2, { timeout: 4000 });
+            if (i === 1) { await sleep(700); await shot('walk-check'); }
+            await walkPress('Check HP');
+        }
+        if (i === 2) await walkPress('Check damage');
         await page.waitForFunction((r) => document.querySelector('#rule-list .on')?.dataset.rule === r, { timeout: 4000 }, rules[i]);
         if (i === 0 || i === 2) { await sleep(900); await showWalk(); await shot(`walk-${i + 1}`); }
     }
     await walkPress('Flip card 5');
     await walkPress('I win');
-    assert.match(await walkSay(), /^Not quite\. Rival wins\. Rule 1: Venusaur is weak to fire/);
+    assert.match(await walkSay(), /^Not quite\. Rival wins\. Rule 1: Venusaur's weakness is fire/);
     await walkPress('Flip card 6');
     await sleep(900);
     await shot('walk-guess');
@@ -111,6 +118,19 @@ async function testPage(browser, base, viewport, name) {
     await page.evaluate(() => document.querySelector('.after').scrollIntoView({ behavior: 'instant', block: 'end' }));
     await sleep(500);
     await shot('after');
+
+    // Every section link is on screen, and the timer is not inside the phone tab bar.
+    const nav = await page.evaluate(() => {
+        const box = (e) => e.getBoundingClientRect();
+        return {
+            seen: [...document.querySelectorAll('.bar-links a')].every((a) => box(a).left >= 0 && box(a).right <= innerWidth && box(a).bottom <= innerHeight && box(a).height >= 44),
+            fits: [...document.querySelectorAll('.bar-links a')].every((a) => a.scrollWidth <= a.clientWidth),
+            tabsTop: box(document.querySelector('.bar-links')).top,
+            clockBottom: box(document.querySelector('.bar-clock')).bottom
+        };
+    });
+    assert.ok(nav.seen && nav.fits, `${name}: a section link is cut off`);
+    if (name !== 'desktop') assert.ok(nav.tabsTop > viewport.height - 80 && nav.clockBottom < 50);
 
     // Going over the limit is reported on the real-card checker.
     await page.$$eval('#checker input', (els) => els.forEach((el) => {
@@ -174,16 +194,17 @@ async function testPage(browser, base, viewport, name) {
     });
     await new Promise((r) => server.listen(0, '127.0.0.1', r));
     // One browser each, so both sizes can run at the same time.
-    const [one, two] = await Promise.all([0, 1].map(() => puppeteer.launch({ headless: true, executablePath })));
+    const [one, two, three] = await Promise.all([0, 1, 2].map(() => puppeteer.launch({ headless: true, executablePath })));
     try {
         const base = `http://127.0.0.1:${server.address().port}`;
         await Promise.all([
             testPage(one, base, { width: 1440, height: 900 }, 'desktop'),
-            testPage(two, base, { width: 390, height: 844, isMobile: true, hasTouch: true }, 'phone')
+            testPage(two, base, { width: 390, height: 844, isMobile: true, hasTouch: true }, 'phone'),
+            testPage(three, base, { width: 320, height: 640, isMobile: true, hasTouch: true }, 'small')
         ]);
         console.log('pokemon-2026: rules, desktop and phone passed');
     } finally {
-        await Promise.all([one.close(), two.close()]);
+        await Promise.all([one.close(), two.close(), three.close()]);
         server.close();
     }
 })().catch((e) => { console.error(e); process.exit(1); });

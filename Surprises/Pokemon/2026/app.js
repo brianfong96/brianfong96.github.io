@@ -173,12 +173,11 @@
   const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
     links.forEach((a) => (a.hash === `#${e.target.id}` ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
-    // Keep the current link in view on phones, where the bar scrolls sideways.
-    const strip = $(".bar-links");
-    const now = $("[aria-current]", strip);
-    if (now) strip.scrollTo({ left: now.offsetLeft - strip.offsetLeft - 40, behavior: calm ? "auto" : "smooth" });
   }), { rootMargin: "-45% 0px -50% 0px" });
   $$("main section").forEach((s) => spy.observe(s));
+
+  // Phones hide the tab bar and timer while the opening battle screen is showing.
+  new IntersectionObserver(([e]) => document.body.classList.toggle("in-hero", e.isIntersecting), { rootMargin: "-50% 0px 0px 0px" }).observe($("#top"));
 
   const once = (el, fn, threshold = 0.5) => {
     const io = new IntersectionObserver(([e]) => {
@@ -280,6 +279,46 @@
       : `${total} of ${R.HP_LIMIT} HP${filled === 6 ? ". Deck is good to go." : ""}`;
   });
 
+  /* ---------- Pokémon cards ---------- */
+  // Energy symbols: [circle colour, symbol colour, shape]
+  const TYPES = {
+    fire: ["#e8432b", "#fff", "M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z"],
+    water: ["#2f8fe0", "#fff", "M12 3.500c3 4.500 5.500 7 5.500 10.500a5.500 5.500 0 0 1-11 0C6.500 10.500 9 8 12 3.500z"],
+    grass: ["#3f9e3f", "#fff", "M5 19C4 9 10 5 19 5c0 9-4 15-12 13l5-7-6 6z"],
+    lightning: ["#ffd21f", "#15183a", "M13.500 3 6 13.500h5L9.500 21 18 10h-5.500z"],
+    fighting: ["#a8522a", "#fff", "M6 10a2 2 0 0 1 4-1 2 2 0 0 1 4 0 2 2 0 0 1 4 1v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"],
+    psychic: ["#a03fa8", "#fff", "M3.500 12C6 7 18 7 20.500 12 18 17 6 17 3.500 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"],
+    darkness: ["#2b3440", "#fff", "M14 4a8.500 8.500 0 1 0 6 12A8 8 0 0 1 14 4z"],
+    normal: ["#f1eee4", "#15183a", "M12 3l2.300 5.700 6.200.3-4.500 4 1.500 6.500L12 16l-5.500 3.500L8 13 3.500 9l6.200-.3z"],
+    dragon: ["#a38a1e", "#fff", "M4 5l8 4 8-4-3 7 1 7-6-3-6 3 1-7z"],
+  };
+  const sym = (type) => {
+    const [s, g, d] = TYPES[type];
+    return `<svg class="sym" style="--s:${s};--g:${g}" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  };
+  const cap = (t) => t[0].toUpperCase() + t.slice(1);
+  function face(c, live = false) {
+    const cost = Math.min(4, Math.max(1, Math.ceil(c.dmg / 45)));
+    return `<span class="inner"><span class="front">
+      <span class="c-head"><b class="field-ring" data-stat="name">${c.name}</b><span class="c-hp field-ring" data-stat="hp">${c.hp} <i>HP</i></span><span class="c-type field-ring" data-stat="type">${sym(c.type)}</span></span>
+      <span class="c-art${live ? "" : " pixel"}"><img src="${live ? moving(c.id) : still(c.id)}" alt=""></span>
+      <span class="c-no">No. ${String(c.id).padStart(3, "0")}</span>
+      <span class="c-move"><span class="c-cost">${sym(c.type).repeat(Math.min(cost, 2))}</span><span class="c-name">${c.attack}</span><span class="c-dmg field-ring" data-stat="damage">${c.dmg}<i>dmg</i></span></span>
+      <span class="c-foot"><span class="field-ring" data-stat="weakness">weakness ${c.weak ? `${sym(c.weak)}<span class="c-times">×2</span>` : "none"}</span></span>
+    </span><span class="back"><span class="ball"></span></span></span>`;
+  }
+  const RING = '<svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="50" ry="50" pathLength="1" transform="rotate(-100 50 50)"/><ellipse cx="50" cy="50" rx="50" ry="50" pathLength="1" transform="rotate(-100 50 50)"/></svg>';
+  const circle = (el, stat) => $(`[data-stat=${stat}]`, el).insertAdjacentHTML("beforeend", RING);
+  const clearRings = (root) => $$(".ring", root).forEach((r) => r.remove());
+  // Which fields decide a round. `win` and `lose` are lists of card elements.
+  function circleReason(reason, win, lose) {
+    const all = [...win, ...lose];
+    if (reason === "weakness") { win.forEach((el) => circle(el, "type")); lose.forEach((el) => circle(el, "weakness")); }
+    if (reason === "hp" || reason === "even") all.forEach((el) => circle(el, "hp"));
+    if (reason === "damage" || reason === "even") all.forEach((el) => circle(el, "damage"));
+    if (reason === "same") all.forEach((el) => circle(el, "name"));
+  }
+
   /* ---------- Two sprites clash (practice battle) ---------- */
   function clash(a, b, winner) {
     const lunge = (el, dir) => play(el, [{ transform: "none" }, { transform: `translateX(${-12 * dir}px)`, offset: 0.35 }, { transform: `translateX(${46 * dir}px)`, offset: 0.6 }, { transform: "none" }], { duration: 640 });
@@ -295,24 +334,17 @@
     // Both decks are legal. The six rounds end 2 to 2 with two ties.
     const MINE = [7, 133, 149, 25, 3, 67].map(card);
     const RIVAL = [6, 197, 9, 25, 4, 67].map(card);
-    const cap = (t) => t[0].toUpperCase() + t.slice(1);
-    const art = (c) => `<span class="inner"><span class="front">
-      <span class="top" data-stat="hp"><b>${c.name}</b><span>${c.hp} HP</span></span>
-      <span class="art"><img src="${moving(c.id)}" alt=""></span>
-      <span data-stat="type"><span>Type</span><span>${cap(c.type)}</span></span>
-      <span data-stat="damage"><span>Attack</span><span>${c.dmg}</span></span>
-      <span data-stat="weakness"><span>Weak to</span><span>${c.weak ? cap(c.weak) : "None"}</span></span>
-    </span><span class="back"><span class="ball"></span></span></span>`;
+    const art = (c) => face(c, true);
     const label = (c) => `${c.name}, ${c.type}, ${c.hp} HP, attack ${c.dmg}, weak to ${c.weak || "nothing"}`;
     const down = (c) => `<div class="pcard tcard down" data-type="${c.type}">${art(c)}</div>`;
     const names = { a: "You win", b: "Rival wins", tie: "It's a tie" };
     const why = (a, b, { winner, reason }) => {
       const [w, l] = winner === "b" ? [b, a] : [a, b];
       return {
-        weakness: `${l.name} is weak to ${w.type}, so ${w.name} wins${w.hp < l.hp ? `, even with ${l.hp - w.hp} less HP` : ""}.`,
-        hp: `no weakness here, so check HP. ${w.name} has more HP, ${w.hp} to ${l.hp}.`,
-        damage: `no weakness, and both have ${w.hp} HP. ${w.name} hits harder, ${w.dmg} to ${l.dmg}.`,
-        same: "same card. No point, and both cards stay face up.",
+        weakness: `${l.name}'s weakness is ${w.type}, and ${w.name} is a ${w.type} type. ${w.name} wins${w.hp < l.hp ? `, even with ${l.hp - w.hp} less HP` : ""}!`,
+        hp: `HP. ${w.name} has more, ${w.hp} to ${l.hp}, so ${w.name} wins!`,
+        damage: `attack damage. ${w.name} hits harder, ${w.dmg} to ${l.dmg}, so ${w.name} wins!`,
+        same: "it's the same card. No point, and both stay face up.",
         even: "same HP and same damage. No point, and both cards stay face up.",
       }[reason];
     };
@@ -370,7 +402,7 @@
         lock();
         dropLoser();
         light(null);
-        $$(".hl", root).forEach((el) => el.classList.remove("hl"));
+        clearRings(root);
         const [ca, cb] = [mine[turn], theirs[turn]];
         // Yours is on the left of the large pair, the rival's on the right.
         spot.innerHTML = down(ca) + down(cb);
@@ -388,15 +420,32 @@
           }]));
           return;
         }
+        if (mode === "first") return walkThrough(ca, cb, result);
         resolve(ca, cb, result, "");
+      }
+      /* The first four rounds go rule by rule, circling each field before moving on. */
+      function walkThrough(ca, cb, result) {
+        const cards = [rowA[turn], rowB[turn], ...spot.children];
+        const checkDamage = () => { lock(); clearRings(root); resolve(ca, cb, result, ""); };
+        const checkHp = () => {
+          if (result.reason === "hp") return checkDamage();
+          clearRings(root);
+          light("hp");
+          cards.forEach((el) => circle(el, "hp"));
+          tell(`Rule 2: HP. Both have ${ca.hp}, so go to the next rule.`);
+          choices([["Check damage", checkDamage]]);
+        };
+        if (result.reason === "weakness" || result.reason === "same") return resolve(ca, cb, result, "");
+        light("weakness");
+        cards.forEach((el) => { circle(el, "type"); circle(el, "weakness"); });
+        tell("Rule 1: compare each weakness with the other card's type. No match, so go to the next rule.");
+        choices([["Check HP", checkHp]]);
       }
       async function resolve(ca, cb, result, lead) {
         const { winner, reason } = result;
         light(reason === "even" ? "same" : reason);
         const cards = { a: [rowA[turn], spot.children[0]], b: [rowB[turn], spot.children[1]] };
-        const mark = (side, stat) => cards[side].forEach((el) => $(`[data-stat=${stat}]`, el).classList.add("hl"));
-        if (reason === "weakness") { mark(winner, "type"); mark(winner === "a" ? "b" : "a", "weakness"); }
-        if (reason === "hp" || reason === "damage") { mark("a", reason); mark("b", reason); }
+        circleReason(reason, cards[winner === "b" ? "b" : "a"], cards[winner === "b" ? "a" : "b"]);
         const rule = { weakness: 1, hp: 2, damage: 3, same: 4, even: 4 }[reason];
         tell(`${lead}Rule ${rule}: ${why(ca, cb, result)}`);
         if (winner !== "b") upA.push(ca);
@@ -498,7 +547,6 @@
   const game = $("#game");
   const help = $("#battle-help");
   const byId = (id) => R.CARDS.find((c) => c.id === id);
-  const face = (c) => `<span class="inner"><span class="front"><b>${c.name}</b><img src="${still(c.id)}" alt="" loading="lazy" width="96" height="96"><small>${c.hp} HP<br>${c.dmg} dmg</small></span><span class="back"><span class="ball"></span></span></span>`;
   const describe = (c) => `${c.name}, ${c.type}, ${c.hp} HP, ${c.dmg} damage${c.weak ? `, weak to ${c.weak}` : ""}`;
   let picked = [];
   let myDeck = [];
@@ -618,6 +666,7 @@
       btn.disabled = true;
       const [ca, cb] = [mine[turn], theirs[turn]];
       const [ea, eb] = [$(".self", game).children[turn], $(".rival", game).children[turn]];
+      clearRings(game);
       ea.classList.remove("down");
       eb.classList.remove("down");
       await wait(420);
@@ -629,6 +678,7 @@
       play(ib, [{ opacity: 0, transform: "translateX(60px)" }, { opacity: 1, transform: "none" }], { duration: 360 });
       await wait(1100);
       const { winner, reason } = R.duel(ca, cb);
+      circleReason(reason, [winner === "b" ? eb : ea], [winner === "b" ? ea : eb]);
       if (winner === "tie") {
         upA.push(ca); upB.push(cb);
         say(text, reason === "same" ? "Same card! It's a tie, so both stay face up." : "Same HP and damage. It's a tie, so both stay face up.");
