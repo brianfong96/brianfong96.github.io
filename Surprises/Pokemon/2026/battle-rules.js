@@ -46,11 +46,12 @@
   };
 
   /* What happens once every card in this set has battled.
-     upA / upB are the cards still face up. */
-  function settle({ pointsA, pointsB, upA, upB, tiebreak }) {
+     upA / upB are the cards still face up. A tie is always replayed with only those cards,
+     as many times as it takes, unless no order of them could ever produce a winner. */
+  function settle({ pointsA, pointsB, upA, upB }) {
     if (pointsA !== pointsB) return pointsA > pointsB ? "a" : "b";
-    if (sameCards(upA, upB)) return "nobody";
-    return tiebreak ? "rematch" : "tiebreak";
+    const stuck = upA.every((a) => upB.every((b) => duel(a, b).winner === "tie"));
+    return stuck || sameCards(upA, upB) ? "nobody" : "tiebreak";
   }
 
   function shuffle(list, rand = Math.random) {

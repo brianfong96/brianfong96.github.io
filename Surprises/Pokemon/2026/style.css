@@ -221,8 +221,9 @@ button.pcard:active:not(:disabled) { transform: scale(0.96); }
 .c-art { position: relative; flex: 1; min-height: 0; border: 1.5cqw solid; border-color: #fff3b4 #c08d1c #8f6410 #f2cf5c; box-shadow: 0 0 0 0.35cqw rgb(50 32 4 / 0.75), 0 1cqw 1.6cqw rgb(20 10 0 / 0.4); }
 .c-art::before { content: ""; position: absolute; inset: 0; z-index: 1; box-shadow: inset 0 0 0 0.35cqw rgb(40 24 0 / 0.7), inset 0 0 5cqw rgb(0 0 0 / 0.4); pointer-events: none; }
 .c-scene { position: absolute; inset: 0; overflow: hidden; background: center / cover; }
-.c-scene img { position: absolute; left: 50%; top: 50%; width: auto; height: 104%; max-width: none; translate: -50% -50%; filter: drop-shadow(0 1.6cqw 1.6cqw rgb(0 0 0 / 0.5)); animation: alive 3.2s ease-in-out infinite alternate; }
-@keyframes alive { from { transform: translateY(2.2%) rotate(-1.2deg); } to { transform: translateY(-2.2%) scale(1.035) rotate(1.2deg); } }
+/* The animated sprite, grown to fill the frame. Pixels stay crisp at that size. */
+.c-scene img { position: absolute; left: 6%; top: 7%; width: 88%; height: 86%; max-width: none; object-fit: contain; object-position: 50% 70%; image-rendering: pixelated; filter: drop-shadow(0 1.4cqw 1cqw rgb(0 0 0 / 0.5)); }
+.c-scene img.painted { image-rendering: auto; }
 .c-scene::after { content: ""; position: absolute; inset: -20% -120%; background: linear-gradient(112deg, transparent 40%, rgb(255 190 235 / 0.4) 45%, rgb(255 255 255 / 0.75) 50%, rgb(170 235 255 / 0.45) 55%, transparent 60%); mix-blend-mode: soft-light; transform: translateX(-60%); animation: foil 5s var(--in-out) infinite; }
 @keyframes foil { 0%, 25% { transform: translateX(-60%); } 75%, 100% { transform: translateX(60%); } }
 .c-no { justify-content: center; margin: 0.9cqw 5cqw 0; background: linear-gradient(90deg, #b98a22, #fff0ae 22%, #f1cf62 60%, #fff4c0 80%, #b98a22); box-shadow: 0 0 0 0.3cqw rgb(60 38 4 / 0.55); font-size: 0.6em; line-height: 1.45; font-style: italic; }
@@ -255,7 +256,7 @@ button.pcard:active:not(:disabled) { transform: scale(0.96); }
   .c-head b, .c-head .c-type, .c-move, .c-foot { display: none !important; }
   .c-hp { font-size: 1.1em; }
   .c-art { border: 0; box-shadow: none; }
-  .c-scene img { top: 42%; height: 82%; }
+  .c-scene img { top: 4%; height: 70%; }
 }
 /* The hand-drawn circle around the field being explained */
 .ring { position: absolute; left: -0.55em; top: -0.4em; width: calc(100% + 1.1em); height: calc(100% + 0.8em); overflow: visible; pointer-events: none; z-index: 3; }

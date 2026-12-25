@@ -31,13 +31,14 @@ function testRules() {
     assert.deepEqual(R.duel(card(9), card(149)), { winner: 'b', reason: 'damage' });
     assert.deepEqual(R.duel(card(25), card(25)), { winner: 'tie', reason: 'same' });
 
-    const s = (pointsA, pointsB, a, b, tiebreak) =>
-        R.settle({ pointsA, pointsB, upA: a.map(card), upB: b.map(card), tiebreak });
-    assert.equal(s(4, 2, [6], [7], false), 'a');
-    assert.equal(s(2, 4, [6], [7], false), 'b');
-    assert.equal(s(3, 3, [6, 7, 9], [1, 3, 4], false), 'tiebreak');
-    assert.equal(s(1, 1, [6], [1], true), 'rematch');
-    assert.equal(s(3, 3, [6, 7, 9], [9, 6, 7], false), 'nobody');
+    const s = (pointsA, pointsB, a, b) =>
+        R.settle({ pointsA, pointsB, upA: a.map(card), upB: b.map(card) });
+    assert.equal(s(4, 2, [6], [7]), 'a');
+    assert.equal(s(2, 4, [6], [7]), 'b');
+    assert.equal(s(3, 3, [6, 7, 9], [1, 3, 4]), 'tiebreak');
+    assert.equal(s(1, 1, [6, 25], [1, 25]), 'tiebreak', 'a second tie keeps going with the face-up cards');
+    assert.equal(s(0, 0, [133], [7]), 'nobody', 'different cards that can only tie cannot loop forever');
+    assert.equal(s(3, 3, [6, 7, 9], [9, 6, 7]), 'nobody');
 
     for (let i = 0; i < 500; i++) assert.ok(R.isLegal(R.randomDeck()));
     const biggest = R.CARDS.slice().sort((a, b) => b.hp - a.hp).slice(0, 6);
@@ -124,8 +125,19 @@ async function testPage(browser, base, viewport, name) {
     assert.match(await page.$eval('#walk .self .tcard:nth-child(3)', (e) => e.getAttribute('aria-label')), /Squirtle/);
     await fits('#walk', 'the tiebreak set-up');
     await shot('walk-tiebreak');
+    // Fix the rival's order so this set ties 1 to 1, which leaves 3 cards each.
+    await page.evaluate(() => { BattleRules.shuffle = (l) => [25, 4, 197, 67].map((id) => l.find((c) => c.id === id)); });
     await walkPress('Place face down');
     for (let i = 1; i <= 4; i++) await walkPress(`Flip card ${i}`);
+    await walkPress('Count the points');
+    assert.match(await walkSay(), /^Tied again, 1 to 1! Pick up only your 3 face-up cards/);
+    await fits('#walk', 'the second tie');
+    await shot('walk-again');
+    await page.evaluate(() => { BattleRules.shuffle = (l) => l.slice(); });
+    await walkPress('Pick them up');
+    assert.equal(await page.$$eval('#walk .self .tcard', (e) => e.length), 3, 'only face-up cards carry on');
+    await walkPress('Place face down');
+    for (let i = 1; i <= 3; i++) await walkPress(`Flip card ${i}`);
     await walkPress('Count the points');
     assert.match(await walkSay(), /You win|Rival wins|Tied/);
     await sleep(700);

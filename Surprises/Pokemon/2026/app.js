@@ -316,7 +316,7 @@
     const no = String(c.id).padStart(3, "0");
     return `<span class="inner"><span class="front"><span class="c-body">
       <span class="c-head"><span class="c-stage">${STAGES[c.stage]}</span><b class="field-ring" data-stat="name">${c.name}</b><span class="c-hp field-ring" data-stat="hp">${c.hp}<i>HP</i></span><span class="c-type field-ring" data-stat="type">${sym(c.type)}</span></span>
-      <span class="c-art"><span class="c-scene" style="background-image:url(cards/${c.type}.webp)"><img src="${ART}${c.id}.png" alt="" width="475" height="475" loading="lazy" style="animation-delay:-${c.id % 7 * 0.6}s"></span></span>
+      <span class="c-art"><span class="c-scene" style="background-image:url(cards/${c.type}.webp)">${calm ? `<img class="painted" src="${ART}${c.id}.png" alt="" loading="lazy">` : `<img src="${moving(c.id)}" alt="" loading="lazy">`}</span></span>
       <span class="c-no">NO. ${no} ${c.kind} Pokémon</span>
       <span class="c-move"><span class="c-cost">${sym(c.type).repeat(cost)}</span><span class="c-name">${c.attack}</span><span class="c-dmg field-ring" data-stat="damage">${c.dmg}<i>dmg</i></span></span>
       <span class="c-foot"><span class="field-ring" data-stat="weakness">weakness ${c.weak ? `${sym(c.weak)}<span class="c-times">×2</span>` : "none"}</span><span class="c-retreat">retreat ${sym("normal").repeat(retreat)}</span></span>
@@ -392,7 +392,7 @@
     }
     const lock = () => $$(".controls .btn", root).forEach((b) => (b.disabled = true));
 
-    /* mode: "first" (scripted, guess the last two), "tiebreak" or "rematch" */
+    /* mode: "first" (scripted, guess the last two) or "tiebreak" (repeats until it is settled) */
     function rounds(mine, theirs, mode, focus = true) {
       frame(mine, theirs, { row: down });
       light(null);
@@ -496,19 +496,19 @@
         dropLoser();
         light(null);
         const score = `${points.a} to ${points.b}`;
-        const end = R.settle({ pointsA: points.a, pointsB: points.b, upA, upB, tiebreak: mode === "tiebreak" });
+        const end = R.settle({ pointsA: points.a, pointsB: points.b, upA, upB });
         const over = [["Start over", () => rounds(MINE, RIVAL, "first")], ["Try your own deck", () => {
           $("#battle").scrollIntoView();
           $("#battle .pcard")?.focus({ preventScroll: true });
         }, true]];
         if (end === "tiebreak") {
-          tell(`It's tied, ${score}! You each pick up your ${upA.length} face-up cards. The face-down ones are out.`);
+          const n = `${upA.length} face-up card${upA.length === 1 ? "" : "s"}`;
+          tell(mode === "first"
+            ? `It's tied, ${score}! You each pick up your ${n}. The face-down ones are out.`
+            : `Tied again, ${score}! Pick up only your ${n}, reshuffle and keep going.`);
           choices([["Pick them up", () => arrange(upA, upB)]]);
-        } else if (end === "rematch") {
-          tell(`Tied again, ${score}! Now you both reshuffle all 6 cards and have a rematch.`);
-          choices([["Reshuffle and rematch", () => rounds(R.shuffle(MINE), R.shuffle(RIVAL), "rematch")]]);
         } else if (end === "nobody") {
-          tell(`Tied ${score}, and you both have the same Pokémon left. Nobody wins, but you can battle again.`);
+          tell(`Tied ${score}, and the cards you have left can only tie. Nobody wins, but you can battle again.`);
           choices(over);
         } else {
           tell(end === "a" ? `You win ${score}! You take a chip from your rival.` : `Rival wins ${points.b} to ${points.a}. You hand over a chip.`);
@@ -518,8 +518,7 @@
       }
       $(".self", root).addEventListener("click", (e) => { if (e.target.closest(".next")) flip(); });
       if (mode === "first") tell("6 cards each, face down. Flip the first pair.");
-      else if (mode === "tiebreak") tell("Same rules, just these cards. Flip the first pair.");
-      else tell("All 6 cards are back, in a new order. Flip the first pair.");
+      else tell("Same rules, just these cards. Flip the first pair.");
       ready(focus);
     }
 
@@ -737,7 +736,7 @@
       btn.focus({ preventScroll: true });
     };
     const finish = () => {
-      const result = R.settle({ pointsA: a, pointsB: b, upA, upB, tiebreak });
+      const result = R.settle({ pointsA: a, pointsB: b, upA, upB });
       const fresh = () => { picked = []; showPick(); };
       if (result === "a") {
         say(text, `You win ${a} to ${b}! You take 1 chip.`);
@@ -747,13 +746,10 @@
         say(text, `Rival wins ${b} to ${a}. You hand over 1 chip.`);
         next("Battle again", fresh);
       } else if (result === "tiebreak") {
-        say(text, `Tied ${a} to ${b}! Pick up your face-up cards and go again.`);
-        next("Start tiebreak", () => showOrder(upA, upB, true));
-      } else if (result === "rematch") {
-        say(text, `Tied again, ${a} to ${b}. Reshuffle all your cards for a rematch.`);
-        next("Rematch", () => showOrder(R.shuffle(myDeck), rivalDeck, false));
+        say(text, `Tied${tiebreak ? " again" : ""}, ${a} to ${b}! Pick up only your face-up cards and keep going.`);
+        next(tiebreak ? "Keep going" : "Start tiebreak", () => showOrder(upA, upB, true));
       } else {
-        say(text, "You both have the same Pokémon left. Nobody wins.");
+        say(text, "The cards you both have left can only tie. Nobody wins.");
         next("Battle again", fresh);
       }
     };
